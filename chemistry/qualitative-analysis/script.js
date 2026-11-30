@@ -456,7 +456,7 @@
     const guess = cations.find((cation) => cation.id === selectedCation);
     if (selectedCation === currentCation()) {
       result.className = "result correct";
-      result.textContent = `Correct — this sample contains ${actual.name} ions (${actual.formula}).`;
+      result.textContent = `Correct. This sample contains ${actual.name} ions (${actual.formula}).`;
     } else {
       result.className = "result incorrect";
       result.textContent = `Not quite. ${guess.name} (${guess.formula}) was not the sample. Continue comparing observations or reset for a new unknown.`;

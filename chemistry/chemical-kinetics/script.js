@@ -110,11 +110,11 @@
     pauseButton.textContent = "Pause";
     statTime.textContent = "0.0 s";
     statA.textContent = `${a.toFixed(3)} M`;
-    statRate.textContent = "—";
-    statInitialRate.textContent = "—";
+    statRate.textContent = "-";
+    statInitialRate.textContent = "-";
     trialConditions = null;
     saveTrialButton.disabled = true;
-    if (recordStatus) status.textContent = "Ready — adjust the conditions and start the reaction";
+    if (recordStatus) status.textContent = "Ready. Adjust the conditions and start the reaction";
     draw();
     drawChart();
   }
@@ -170,7 +170,7 @@
     trials.push({ ...trialConditions, elapsed });
     renderTrials();
     saveTrialButton.disabled = true;
-    status.textContent = `Trial ${trials.length} saved — change one condition to compare a new run`;
+    status.textContent = `Trial ${trials.length} saved. Change one condition to compare a new run`;
   }
 
   function applyTheme() {
@@ -352,7 +352,7 @@
       finished = true;
       pauseButton.disabled = true;
       runButton.textContent = "Run again";
-      status.textContent = `Complete — limiting reactant consumed after ${elapsed.toFixed(1)} s`;
+      status.textContent = `Complete. Limiting reactant consumed after ${elapsed.toFixed(1)} s`;
     }
     draw();
     drawChart();
@@ -380,7 +380,7 @@
     pauseButton.disabled = false;
     saveTrialButton.disabled = false;
     statInitialRate.textContent = `${trialConditions.initialRate.toFixed(5)} M/s`;
-    status.textContent = "Running — particles collide and the concentrations decrease";
+    status.textContent = "Running. Particles collide and the concentrations decrease";
     syncParticles();
     requestAnimationFrame(step);
   });
@@ -391,14 +391,14 @@
       pauseButton.textContent = "Resume";
       runButton.disabled = false;
       runButton.textContent = "Continue reaction";
-      status.textContent = "Paused — inspect the readings and concentration-time graph";
+      status.textContent = "Paused. Inspect the readings and concentration-time graph";
     } else {
       running = true;
       lastTimestamp = 0;
       pauseButton.textContent = "Pause";
       runButton.disabled = true;
       runButton.textContent = "Reaction running";
-      status.textContent = "Running — particles collide and the concentrations decrease";
+      status.textContent = "Running. Particles collide and the concentrations decrease";
       requestAnimationFrame(step);
     }
   });
@@ -408,7 +408,7 @@
   clearTrialsButton.addEventListener("click", () => {
     trials = [];
     renderTrials();
-    status.textContent = "Trial list cleared — run a new experiment";
+    status.textContent = "Trial list cleared. Run a new experiment";
   });
   themeButton.addEventListener("click", () => {
     theme = theme === "dark" ? "light" : "dark";

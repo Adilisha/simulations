@@ -1,4 +1,4 @@
-# Convex Lens Lab
+# Convex Lens
 
 An offline ray-diagram activity for a converging (convex) lens. Open `index.html` directly in a modern browser. No external dependencies or network access are required.
 

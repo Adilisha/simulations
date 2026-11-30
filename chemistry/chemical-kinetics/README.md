@@ -1,4 +1,4 @@
-# Chemical Kinetics Lab
+# Chemical Kinetics
 
 An interactive browser practical for investigating factors that affect reaction rate.
 

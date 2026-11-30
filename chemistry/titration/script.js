@@ -511,14 +511,14 @@
 
       function updateStatus(ph) {
         if (finished) {
-          statusEl.textContent = "Titration complete — compare your endpoint volume with the calculated equivalence point.";
+          statusEl.textContent = "Titration complete. Compare your endpoint volume with the calculated equivalence point.";
           statusEl.classList.remove("endpoint");
         } else if (!running && addedVolume === 0 && droplets.length === 0) {
-          statusEl.textContent = "Ready — add one drop or start the titration";
+          statusEl.textContent = "Ready. Add one drop or start the titration";
           statusEl.classList.remove("endpoint");
         } else if (running) {
           if (addedVolume >= equivalenceVolume * 0.97) {
-            statusEl.textContent = "Endpoint region — watch the indicator change color.";
+            statusEl.textContent = "Endpoint region. Watch the indicator change color.";
             statusEl.classList.add("endpoint");
           } else {
             statusEl.textContent = "Titrating…";
@@ -526,10 +526,10 @@
           }
         } else {
           statusEl.textContent = droplets.length && addedVolume === 0
-            ? "Drop dispensed — watch it fall, add another, or start the titration"
+            ? "Drop dispensed. Watch it fall, add another, or start the titration"
             : droplets.length
-              ? "Paused — a drop is still falling; add a drop or resume"
-              : "Paused — press Resume or add one drop";
+              ? "Paused. A drop is still falling; add a drop or resume"
+              : "Paused. Press Resume or add one drop";
           statusEl.classList.remove("endpoint");
         }
       }

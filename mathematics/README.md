@@ -4,6 +4,6 @@ Explore interactive simulations that make mathematical ideas easier to visualize
 
 ## Simulations
 
-- [Algebra — Linear Function Explorer](algebra/index.html): explore slope, intercepts, and function values.
-- [Calculus — Derivative & Tangent Lab](calculus/index.html): compare secant slopes with derivatives.
-- [Statistics — Sampling & Statistics Lab](statistics/index.html): investigate samples and sampling distributions.
+- [Linear Function Explorer (Algebra)](algebra/index.html): explore slope, intercepts, and function values.
+- [Derivative & Tangent (Calculus)](calculus/index.html): compare secant slopes with derivatives.
+- [Sampling & Statistics](statistics/index.html): investigate samples and sampling distributions.

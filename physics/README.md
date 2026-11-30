@@ -4,7 +4,7 @@ Explore interactive simulations that help make physical ideas easier to understa
 
 ## Simulations
 
-- [Simple Pendulum Lab](simple%20pendulum/)
+- [Simple Pendulum](simple%20pendulum/)
 - [Magnet and Compass](magnet%20&%20compass/)
 - [Electrical Circuits](electricity/)
 - [Force and Motion Ramp](mechanics/)

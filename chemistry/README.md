@@ -4,7 +4,7 @@ Explore interactive simulations that help make chemical ideas easier to understa
 
 ## Simulations
 
-- [Titration Lab](titration/)
-- [3D Titration Lab](titration-3d/)
-- [Chemical Kinetics Lab](chemical-kinetics/)
+- [Titration](titration/)
+- [3D Titration](titration-3d/)
+- [Chemical Kinetics](chemical-kinetics/)
 - [Tests for Common Cations](qualitative-analysis/)
