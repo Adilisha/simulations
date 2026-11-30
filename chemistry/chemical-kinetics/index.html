@@ -5,28 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f6fb">
   <title>Chemical Kinetics Lab</title>
+  <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="header-top">
-        <div class="brand">
-          <img class="logo" src="../titration/logo.png" alt="Simulations logo">
-          <p class="eyebrow">Interactive chemistry</p>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use dark theme</button>
-      </div>
-      <h1>Chemical Kinetics Lab</h1>
-      <p class="intro">Investigate how concentration, temperature and a catalyst affect the rate of a reaction. Run the experiment, collect readings and compare the concentration-time graph.</p>
-    </header>
-
-    <section class="layout" aria-label="Chemical kinetics simulation">
+    <section class="workspace" aria-label="Chemical kinetics simulation">
       <div class="stage">
-        <div class="stage-heading">
-          <strong>Reaction vessel</strong>
-          <span class="hint">A + B → C</span>
-        </div>
         <div class="canvas-wrap">
           <canvas id="simulation" aria-label="Animated reaction vessel containing particles A and B"></canvas>
         </div>
@@ -39,7 +24,7 @@
       </div>
 
       <aside class="panel" aria-label="Kinetics controls">
-        <h2>Experiment</h2>
+        <h2>Controls</h2>
 
         <div class="control">
           <div class="control-heading">
@@ -93,7 +78,7 @@
 
         <div class="stat initial-rate"><span>Initial rate</span><strong id="stat-initial-rate">—</strong></div>
 
-        <div class="status" id="status" aria-live="polite">Ready  adjust the conditions and start the reaction</div>
+        <div class="status" id="status" aria-live="polite">Ready — adjust the conditions and start the reaction</div>
 
         <div class="chart-wrap">
           <canvas id="chart" aria-label="Concentration-time graph; [A] is solid blue and [B] is dashed amber"></canvas>
@@ -128,10 +113,16 @@
           </div>
           <button id="clear-trials" class="clear-trials" type="button" disabled>Clear trials</button>
         </div>
-
-        <div class="tip"><strong>Method:</strong> Keep every condition constant except one. Save each run and compare initial rates, not just the time taken for the reaction to finish.</div>
       </aside>
     </section>
+
+    <footer class="sim-bar">
+      <span class="sim-title">Chemical Kinetics Lab</span>
+      <div class="sim-bar-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use dark theme</button>
+        <img class="logo" src="../titration/logo.png" alt="Simulations logo">
+      </div>
+    </footer>
   </main>
   <script src="script.js" defer></script>
 </body>

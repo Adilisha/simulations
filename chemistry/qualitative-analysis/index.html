@@ -5,26 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f7fb">
   <title>Qualitative Analysis - Cations</title>
+  <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="header-top">
-        <div class="brand">
-          <img class="logo" src="../../logo-light.png" alt="Simulations logo">
-          <p class="eyebrow">Interactive chemistry</p>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use dark theme</button>
-      </div>
-      <h1>Tests for Common Cations</h1>
-      <p class="intro">Choose a known sample to learn its reactions, or test a mystery sample and identify its cation from the evidence.</p>
-    </header>
-
-    <section class="layout" aria-label="Qualitative cation analysis simulation">
+    <section class="workspace" aria-label="Qualitative cation analysis simulation">
       <div class="stage">
-        <div class="stage-heading">
-          <strong>Test bench</strong>
+        <div class="stage-top">
           <span id="test-count">0 observations</span>
         </div>
 
@@ -85,25 +73,22 @@
 
       <aside class="panel">
         <h2>Identification</h2>
-        <p class="panel-intro">Record observations, then select a cation as your answer.</p>
 
         <div id="identity-grid" class="identity-grid"></div>
         <button id="check-answer" class="primary" type="button" disabled>Check answer</button>
         <button id="reset" class="secondary" type="button">New sample / reset</button>
 
         <div id="result" class="result" aria-live="polite"></div>
-
-        <details class="notes">
-          <summary>Common test notes</summary>
-          <ul>
-            <li>Precipitate = an insoluble solid in the test tube.</li>
-            <li>Excess NaOH or NH<sub>3</sub> can reveal soluble complex formation.</li>
-            <li>Flame observations are characteristic but can be affected by contamination.</li>
-            <li class="safety-note">Hg²⁺, Cd²⁺, and As³⁺ are highly toxic advanced examples. Do not handle these substances in a classroom practical.</li>
-          </ul>
-        </details>
       </aside>
     </section>
+
+    <footer class="sim-bar">
+      <span class="sim-title">Tests for Common Cations</span>
+      <div class="sim-bar-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use dark theme</button>
+        <img class="logo" src="../../logo-light.png" alt="Simulations logo">
+      </div>
+    </footer>
   </main>
 
   <script src="script.js" defer></script>

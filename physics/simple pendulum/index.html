@@ -5,28 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eef4ff">
   <title>Simple Pendulum Lab</title>
+  <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="header-top">
-        <div class="brand">
-          <img class="logo" src="../magnet & compass/logo.png" alt="Simulations logo">
-          <p class="eyebrow">Interactive physics</p>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
-      </div>
-      <h1>Simple Pendulum Lab</h1>
-      <p class="intro">Change the string length, starting angle, and gravity to see how the pendulum swings and how its time period changes.</p>
-    </header>
-
-    <section class="layout" aria-label="Simple pendulum simulation">
+    <section class="workspace" aria-label="Simple pendulum simulation">
       <div class="stage">
-        <div class="stage-heading">
-          <strong>Pendulum motion</strong>
-          <span class="hint">Observe the oscillation</span>
-        </div>
         <div class="canvas-wrap">
           <canvas id="simulation" aria-label="Animated simple pendulum hanging from a clamp on a retort stand"></canvas>
         </div>
@@ -38,8 +23,7 @@
       </div>
 
       <aside class="panel" aria-label="Pendulum controls">
-        <h2>Experiment</h2>
-        <p class="panel-intro">Air resistance gradually slows the pendulum until it comes to rest. Length and gravity affect its time period.</p>
+        <h2>Controls</h2>
 
         <div class="control">
           <div class="control-heading">
@@ -79,12 +63,16 @@
           <button id="toggle" class="primary" type="button">Pause</button>
           <button id="reset" type="button">Reset</button>
         </div>
-
-        <div class="tip">
-          <strong>Try this:</strong> Watch the swings get smaller as air resistance removes energy. Increase the length to see the pendulum swing more slowly.
-        </div>
       </aside>
     </section>
+
+    <footer class="sim-bar">
+      <span class="sim-title">Simple Pendulum Lab</span>
+      <div class="sim-bar-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
+        <img class="logo" src="../magnet & compass/logo.png" alt="Simulations logo">
+      </div>
+    </footer>
   </main>
 
   <script src="script.js" defer></script>

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">                                                                                                                                                                                                                                                                                                                                                                                
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f6fb">
   <title>Titration Lab — 3D</title>
+  <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
     { "imports": { "three": "./lib/three.module.js" } }
@@ -12,24 +13,8 @@
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="header-top">
-        <div class="brand">
-          <img class="logo" src="logo.png" alt="Simulations logo">
-          <p class="eyebrow">Interactive chemistry · 3D</p>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
-      </div>
-      <h1>Titration Lab — 3D</h1>
-      <p class="intro">Titrate an acid or base in a rotatable 3D lab. Drag to orbit the bench, scroll to zoom, and watch the flask fill and change color as the pH curve approaches the equivalence point.</p>
-    </header>
-
-    <section class="layout" aria-label="3D titration simulation">
+    <section class="workspace" aria-label="3D titration simulation">
       <div class="stage">
-        <div class="stage-heading">
-          <strong>Laboratory bench</strong>
-          <span class="hint">Drag to rotate · scroll to zoom · flask color follows the indicator</span>
-        </div>
         <div class="canvas-wrap" id="viewport" aria-label="Interactive 3D view of a burette dripping titrant into a flask"></div>
         <div class="legend" aria-label="Legend">
           <span><i class="key analyte"></i>Analyte in flask</span>
@@ -39,8 +24,7 @@
       </div>
 
       <aside class="panel" aria-label="Titration controls">
-        <h2>Experiment</h2>
-        <p class="panel-intro">Choose what is in the flask, then run the titration. The pH curve updates live as titrant is added.</p>
+        <h2>Controls</h2>
 
         <div class="control">
           <div class="control-heading">
@@ -111,7 +95,6 @@
             <button id="add-drop" type="button">＋ 1 drop</button>
             <button id="add-ml" type="button">＋ 1 mL</button>
           </div>
-          <span class="dropwise-hint">Adds titrant instantly and pauses auto-titration</span>
         </div>
 
         <div class="stats" aria-label="Titration readings">
@@ -129,10 +112,16 @@
             <span><i class="key line-equiv"></i>Equivalence point</span>
           </div>
         </div>
-
-        <div class="tip"><strong>Try this:</strong> Orbit underneath the bench to see the liquid surface inside the flask rise, or zoom in close to watch drips fall from the burette tip.</div>
       </aside>
     </section>
+
+    <footer class="sim-bar">
+      <span class="sim-title">Titration Lab — 3D</span>
+      <div class="sim-bar-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
+        <img class="logo" src="logo.png" alt="Simulations logo">
+      </div>
+    </footer>
   </main>
 
   <script type="module" src="script.js"></script>

@@ -5,28 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f6fb">
   <title>Titration Lab</title>
+  <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="header-top">
-        <div class="brand">
-          <img class="logo" src="logo.png" alt="Simulations logo">
-          <p class="eyebrow">Interactive chemistry</p>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
-      </div>
-      <h1>Titration Lab</h1>
-      <p class="intro">Titrate an acid or base with a standard solution and watch the pH change. The flask changes color with the indicator, and the curve shows exactly where the equivalence point falls.</p>
-    </header>
-
-    <section class="layout" aria-label="Titration simulation">
+    <section class="workspace" aria-label="Titration simulation">
       <div class="stage">
-        <div class="stage-heading">
-          <strong>Laboratory bench</strong>
-          <span class="hint">Drag the flask left and right to swirl</span>
-        </div>
         <div class="canvas-wrap">
           <canvas id="simulation" aria-label="Interactive titration setup. Drag the flask left and right to swirl it, or click the burette tap to add a drop."></canvas>
         </div>
@@ -38,8 +23,7 @@
       </div>
 
       <aside class="panel" aria-label="Titration controls">
-        <h2>Experiment</h2>
-        <p class="panel-intro">Choose the solutions, then add drops one at a time or start the automatic flow. Pause whenever you like to inspect the pH and indicator.</p>
+        <h2>Controls</h2>
 
         <div class="control">
           <div class="control-heading">
@@ -120,10 +104,16 @@
             <span><i class="key line-equiv"></i>Equivalence point</span>
           </div>
         </div>
-
-        <div class="tip"><strong>Try this:</strong> Titrate the weak acid with phenolphthalein — the curve has a buffered region before the endpoint. Switch to methyl orange to see why indicator choice matters for strong vs. weak acids.</div>
       </aside>
     </section>
+
+    <footer class="sim-bar">
+      <span class="sim-title">Titration Lab</span>
+      <div class="sim-bar-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
+        <img class="logo" src="logo.png" alt="Simulations logo">
+      </div>
+    </footer>
   </main>
 
   <script src="script.js" defer></script>

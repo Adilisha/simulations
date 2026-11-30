@@ -5,28 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f6fb">
   <title>Magnet &amp; Compass Lab</title>
+  <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="header-top">
-        <div class="brand">
-          <img class="logo" src="logo.png" alt="Simulations logo">
-          <p class="eyebrow">Interactive physics</p>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
-      </div>
-      <h1>Magnet &amp; Compass Lab</h1>
-      <p class="intro">Explore how a bar magnet's magnetic field turns a compass. Drag the magnet or compass, then change the magnet's angle and strength.</p>
-    </header>
-
-    <section class="layout" aria-label="Magnet and compass simulation">
+    <section class="workspace" aria-label="Magnet and compass simulation">
       <div class="stage">
-        <div class="stage-heading">
-          <strong>Magnetic field view</strong>
-          <span class="hint">Drag the magnet or a compass to move it</span>
-        </div>
         <div class="canvas-wrap">
           <canvas id="simulation" aria-label="Interactive view of a bar magnet, its magnetic field, and compasses"></canvas>
         </div>
@@ -38,15 +23,14 @@
       </div>
 
       <aside class="panel" aria-label="Simulation controls">
-        <h2>Experiment</h2>
-        <p class="panel-intro">The red end of each compass needle points in the direction of the magnetic field.</p>
+        <h2>Controls</h2>
 
         <div class="control">
           <div class="control-heading">
             <label for="angle">Magnet angle</label>
             <output id="angle-value" for="angle">0°</output>
           </div>
-          <input id="angle" type="range" min="-90" max="90" value="0">x
+          <input id="angle" type="range" min="-90" max="90" value="0">
           <div class="range-ends"><span>−90°</span><span>+90°</span></div>
         </div>
 
@@ -64,10 +48,16 @@
           <button id="rotate-left" type="button" aria-label="Rotate magnet counterclockwise">↶ Rotate</button>
           <button id="reset" type="button">Reset</button>
         </div>
-
-        <div class="tip"><strong>Try this:</strong> Move a compass close to either pole. Notice how its needle changes direction as you move it around the magnet.</div>
       </aside>
     </section>
+
+    <footer class="sim-bar">
+      <span class="sim-title">Magnet &amp; Compass Lab</span>
+      <div class="sim-bar-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
+        <img class="logo" src="logo.png" alt="Simulations logo">
+      </div>
+    </footer>
   </main>
 
   <script src="script.js" defer></script>
