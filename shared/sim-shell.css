@@ -200,15 +200,3 @@ body {
     max-width: calc(100% - 24px);
   }
 }
-
-.sim-title {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-}
-
-.sim-icon {
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
