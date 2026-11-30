@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f6fb">
-  <title>Titration Lab — 3D</title>
+  <title>3D Titration</title>
   <link rel="stylesheet" href="../../shared/sim-shell.css">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
@@ -99,11 +99,11 @@
 
         <div class="stats" aria-label="Titration readings">
           <div class="stat"><span>Titrant added</span><strong id="stat-volume">0.0 mL</strong></div>
-          <div class="stat"><span>pH</span><strong id="stat-ph">—</strong></div>
-          <div class="stat"><span>Equivalence</span><strong id="stat-equiv">—</strong></div>
+          <div class="stat"><span>pH</span><strong id="stat-ph">-</strong></div>
+          <div class="stat"><span>Equivalence</span><strong id="stat-equiv">-</strong></div>
         </div>
 
-        <div class="status" id="status" aria-live="polite">Ready — press Start titration</div>
+        <div class="status" id="status" aria-live="polite">Ready. Press Start titration</div>
 
         <div class="chart-wrap">
           <canvas id="chart" aria-label="Line chart of pH versus titrant volume"></canvas>
@@ -116,7 +116,7 @@
     </section>
 
     <footer class="sim-bar">
-      <span class="sim-title">Titration Lab — 3D</span>
+      <span class="sim-title"><svg class="sim-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>3D Titration</span>
       <div class="sim-bar-actions">
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Use dark theme</button>
         <img class="logo" src="logo.png" alt="Simulations logo">

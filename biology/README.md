@@ -4,7 +4,7 @@ Explore interactive simulations that help make biological ideas easier to unders
 
 ## Simulations
 
-- [Natural Selection Lab](evolution/)
-- [Cell Metabolism Lab](cell-biology/)
+- [Natural Selection](evolution/)
+- [Cell Metabolism](cell-biology/)
 - [Meadow Ecosystem](ecology/)
-- [Population Genetics Lab](genetics/)
+- [Population Genetics](genetics/)

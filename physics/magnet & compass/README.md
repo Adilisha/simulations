@@ -1,4 +1,4 @@
-# Magnet & Compass Lab
+# Magnet & Compass
 
 An interactive browser simulation for exploring how a bar magnet's magnetic field affects compass needles.
 
@@ -8,9 +8,9 @@ No installation or build step is required. Open `index.html` in a modern web bro
 
 Keep all three application files in the same folder:
 
-- `index.html` — page structure and controls
-- `styles.css` — layout, colors, and responsive styling
-- `script.js` — canvas drawing, magnetic-field calculation, and interactions
+- `index.html`: page structure and controls
+- `styles.css`: layout, colors, and responsive styling
+- `script.js`: canvas drawing, magnetic-field calculation, and interactions
 
 ## Use the controls
 

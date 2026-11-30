@@ -1,18 +1,18 @@
-# Titration Lab — 3D
+# 3D Titration
 
 An interactive 3D browser simulation of an acid–base titration, built with Three.js. Orbit around the lab bench, watch titrant drip from the burette into the flask, and follow the pH curve to the equivalence point.
 
 ## Run the simulation
 
-No installation or build step is required, but you need a modern browser with WebGL. Open `index.html` in a browser — or serve the folder with any static file server.
+No installation or build step is required, but you need a modern browser with WebGL. Open `index.html` in a browser, or serve the folder with any static file server.
 
 Keep all files in the same folder:
 
-- `index.html` — page structure, import map, and controls
-- `styles.css` — layout, colors, and responsive styling
-- `script.js` — 3D scene, titration chemistry, and pH chart
-- `lib/three.module.js` — Three.js r160 (vendored, MIT license)
-- `lib/OrbitControls.js` — camera orbit controls addon
+- `index.html`: page structure, import map, and controls
+- `styles.css`: layout, colors, and responsive styling
+- `script.js`: 3D scene, titration chemistry, and pH chart
+- `lib/three.module.js`: Three.js r160 (vendored, MIT license)
+- `lib/OrbitControls.js`: camera orbit controls addon
 
 ## Controls
 
@@ -28,7 +28,7 @@ Keep all files in the same folder:
 
 ## Model notes
 
-Same simplified educational model as the 2D titration lab: monoprotic strong/weak acid–base systems at 25 °C (Kw = 10⁻¹⁴), with pH solved numerically from the charge-balance equation. The 3D apparatus is schematic, not to scale.
+Same simplified educational model as the 2D titration simulation: monoprotic strong/weak acid–base systems at 25 °C (Kw = 10⁻¹⁴), with pH solved numerically from the charge-balance equation. The 3D apparatus is schematic, not to scale.
 
 ## Technologies
 

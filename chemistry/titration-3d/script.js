@@ -114,7 +114,7 @@ function indicatorRGB(ph) {
   return `rgb(${mix(c1[0], c2[0])}, ${mix(c1[1], c2[1])}, ${mix(c1[2], c2[2])})`;
 }
 
-// ---------- 3D scene ----------
+// 3D scene
 
 const FLASK_BOTTOM = 0.16;
 const FLASK_TOP = 2.32;
@@ -393,7 +393,7 @@ function updateLiquid(ph) {
   buretteLiquid.position.y = 2.6;
 }
 
-// ---------- 2D pH chart ----------
+// 2D pH chart
 
 function drawChart() {
   const bounds = chartCanvas.getBoundingClientRect();
@@ -481,7 +481,7 @@ function drawChart() {
   chartContext.stroke();
 }
 
-// ---------- UI / loop ----------
+// UI / loop
 
 function updateStats(ph) {
   statVolume.textContent = `${addedVolume.toFixed(1)} mL`;
@@ -491,21 +491,21 @@ function updateStats(ph) {
 
 function updateStatus(ph) {
   if (finished) {
-    statusEl.textContent = "Titration complete — compare your endpoint volume with the calculated equivalence point.";
+    statusEl.textContent = "Titration complete. Compare your endpoint volume with the calculated equivalence point.";
     statusEl.classList.remove("endpoint");
   } else if (!running && addedVolume === 0) {
-    statusEl.textContent = "Ready — press Start titration";
+    statusEl.textContent = "Ready. Press Start titration";
     statusEl.classList.remove("endpoint");
   } else if (running) {
     if (addedVolume >= equivalenceVolume * 0.97) {
-      statusEl.textContent = "Endpoint region — watch the indicator change color.";
+      statusEl.textContent = "Endpoint region. Watch the indicator change color.";
       statusEl.classList.add("endpoint");
     } else {
       statusEl.textContent = "Titrating…";
       statusEl.classList.remove("endpoint");
     }
   } else {
-    statusEl.textContent = "Paused — press Resume to continue";
+    statusEl.textContent = "Paused. Press Resume to continue";
     statusEl.classList.remove("endpoint");
   }
 }
