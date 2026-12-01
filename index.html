@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Simulations | Adilisha STEM Labs</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --ink: #1a2332;
+      --muted: #5a6a7e;
+      --card: #ffffff;
+      --line: #d7e0ec;
+      --accent: #1f6feb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, #e8f0ff 0%, transparent 42%),
+        linear-gradient(180deg, #f7f9fc 0%, var(--bg) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    header img {
+      width: 56px;
+      height: auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .lede {
+      margin: 0 0 36px;
+      max-width: 42rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    a.sim {
+      display: block;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    a.sim:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    a.sim strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    a.sim span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="logo-light.png" alt="Adilisha">
+      <div>
+        <h1>2D Simulations</h1>
+      </div>
+    </header>
+
+    <p class="lede">
+      Interactive browser simulations for STEM learning. Open a topic below — no install required.
+    </p>
+
+    <section>
+      <h2>Physics</h2>
+      <div class="grid">
+        <a class="sim" href="physics/simple%20pendulum/index.html">
+          <strong>Simple Pendulum</strong>
+          <span>Period, amplitude, and damping</span>
+        </a>
+        <a class="sim" href="physics/optics/index.html">
+          <strong>Optics</strong>
+          <span>Light and lens exploration</span>
+        </a>
+        <a class="sim" href="physics/magnet%20%26%20compass/index.html">
+          <strong>Magnet &amp; Compass</strong>
+          <span>Magnetic fields and direction</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chemistry</h2>
+      <div class="grid">
+        <a class="sim" href="chemistry/titration/index.html">
+          <strong>Titration</strong>
+          <span>Acid–base titration lab</span>
+        </a>
+        <a class="sim" href="chemistry/titration-3d/index.html">
+          <strong>Titration 3D</strong>
+          <span>3D titration apparatus</span>
+        </a>
+        <a class="sim" href="chemistry/qualitative-analysis/index.html">
+          <strong>Qualitative Analysis</strong>
+          <span>Ion identification workflow</span>
+        </a>
+        <a class="sim" href="chemistry/chemical-kinetics/index.html">
+          <strong>Chemical Kinetics</strong>
+          <span>Rate and concentration</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Biology</h2>
+      <div class="grid">
+        <a class="sim" href="biology/evolution/index.html">
+          <strong>Evolution</strong>
+          <span>Selection and population change</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
