@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Orbit Lab — Earth Science</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="../README.md" aria-label="Earth Science home"><span class="brand-mark">✦</span> FIELD<span>NOTES</span></a>
+      <nav aria-label="Practical navigation"><a class="active" href="index.html">Astronomy</a><a href="../climate/index.html">Climate</a><a href="../geology/index.html">Geology</a></nav>
+      <span class="edition">INTERACTIVE PRACTICALS <i></i></span>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow"><span>01</span> / ASTRONOMY</p><h1>Orbit <em>lab.</em></h1><p class="dek">Set a world in motion. Explore how distance and orbital shape change a planet’s journey around its star.</p></div>
+      <div class="lesson-chip"><span>✦</span><div><b>Explore a year</b><small>One orbit at a time</small></div></div>
+    </section>
+    <section class="workspace" aria-label="Orbital simulation">
+      <div class="visual-panel">
+        <div class="panel-heading"><div><span class="live-dot"></span> SOLAR SYSTEM MODEL</div><span class="scale-label">NOT TO SCALE</span></div>
+        <div class="canvas-wrap"><canvas id="orbitCanvas" aria-label="Animated model of a planet orbiting its star"></canvas><div class="canvas-caption"><span>STAR</span><span id="planetCaption">EARTH · ORBIT</span></div></div>
+        <div class="chart-panel"><div class="chart-title"><span>ORBITAL DISTANCE</span><span id="chartStatus">— 1 AU = Earth–Sun distance</span></div><canvas id="distanceChart" aria-label="Chart of orbital distance over one revolution"></canvas></div>
+        <p class="model-note"><b>Kepler’s second law</b><span>A planet sweeps out equal areas in equal times. It travels faster when it is closer to its star.</span></p>
+      </div>
+      <aside class="control-panel">
+        <div class="panel-heading"><span>MODEL CONTROLS</span><span class="control-index">A / 03</span></div>
+        <label class="field-label" for="planetSelect">PLANET PRESET</label>
+        <select id="planetSelect"><option value="Mercury">Mercury</option><option value="Venus">Venus</option><option value="Earth" selected>Earth</option><option value="Mars">Mars</option><option value="Jupiter">Jupiter</option></select>
+        <div class="slider-block"><div class="slider-label"><label for="eccentricity">ORBITAL ECCENTRICITY</label><output id="eccentricityOut">0.02</output></div><input id="eccentricity" type="range" min="0" max="0.7" step="0.001" value="0.017"><div class="range-ends"><span>CIRCULAR</span><span>ELONGATED</span></div></div>
+        <div class="slider-block"><div class="slider-label"><label for="speed">SIMULATION SPEED</label><output id="speedOut">1.0×</output></div><input id="speed" type="range" min="0.2" max="4" step="0.1" value="1"><div class="range-ends"><span>0.2×</span><span>4×</span></div></div>
+        <div class="button-row"><button id="playButton" class="primary" type="button" aria-pressed="false"><span id="playIcon">Ⅱ</span> <span id="playText">Pause</span></button><button id="resetButton" class="secondary" type="button">↺ <span>Reset</span></button></div>
+        <div class="readings"><div class="readings-heading">LIVE READINGS <span>● LIVE</span></div><div class="reading-grid"><article><small>ORBITAL PERIOD</small><strong id="periodReading">1.00 <i>yr</i></strong></article><article><small>STAR DISTANCE</small><strong id="distanceReading">1.00 <i>AU</i></strong></article><article><small>ORBITAL SPEED</small><strong id="velocityReading">29.8 <i>km/s</i></strong></article><article><small>ORBIT PROGRESS</small><strong id="progressReading">0 <i>%</i></strong></article></div></div>
+        <details class="learn-more"><summary>Why are some orbits stretched?</summary><p>Gravity and a planet’s sideways motion combine to make an ellipse. Eccentricity describes how stretched it is: 0 is a circle, while values closer to 1 are more elongated.</p></details>
+      </aside>
+    </section>
+    <footer class="sim-bar"><span class="sim-title">Orbit Lab</span><div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div></footer>
+  </main>
+</body>
+</html>

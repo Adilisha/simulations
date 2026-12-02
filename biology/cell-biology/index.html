@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Cell Metabolism Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top">
+        <div><p class="eyebrow">Interactive biology</p></div>
+        <button id="theme-toggle" class="theme-toggle" type="button">Use light theme</button>
+      </div>
+      <h1>Cell Metabolism Lab</h1>
+      <p class="intro">Explore how a cell turns glucose and oxygen into usable ATP. Change environmental conditions and watch molecules, organelles, and energy production respond.</p>
+    </header>
+    <section class="layout">
+      <div class="stage">
+        <div class="stage-heading"><strong>Living cell view</strong><span class="hint">Molecules diffuse across the cytoplasm</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Animated animal cell with organelles and diffusing molecules"></canvas></div>
+        <div class="legend"><span><i class="key glucose"></i>Glucose</span><span><i class="key oxygen"></i>Oxygen</span><span><i class="key atp"></i>ATP</span><span><i class="key nucleus"></i>Nucleus</span></div>
+      </div>
+      <aside class="panel">
+        <h2>Cell environment</h2>
+        <p class="panel-intro">Temperature increases molecular motion and mitochondrial demand. Supply controls the reactants available for cellular respiration.</p>
+        <div class="control"><div class="control-heading"><label for="temperature">Temperature</label><output id="temperature-value">37°C</output></div><input id="temperature" type="range" min="5" max="50" value="37"><div class="range-ends"><span>Cool</span><span>Hot</span></div></div>
+        <div class="control"><div class="control-heading"><label for="glucose">Glucose supply</label><output id="glucose-value">70%</output></div><input id="glucose" type="range" min="0" max="100" value="70"><div class="range-ends"><span>Depleted</span><span>Abundant</span></div></div>
+        <div class="control"><div class="control-heading"><label for="oxygen">Oxygen supply</label><output id="oxygen-value">80%</output></div><input id="oxygen" type="range" min="0" max="100" value="80"><div class="range-ends"><span>Low</span><span>High</span></div></div>
+        <div class="button-row"><button id="pause" class="primary" type="button">Pause</button><button id="reset" type="button">Reset</button></div>
+        <div class="stats"><div class="stat"><span>ATP rate</span><strong id="stat-atp">0/s</strong></div><div class="stat"><span>ATP total</span><strong id="stat-total">0</strong></div><div class="stat"><span>Efficiency</span><strong id="stat-efficiency">0%</strong></div></div>
+        <div class="chart-wrap"><canvas id="chart" aria-label="Chart of ATP production over time"></canvas><div class="chart-legend"><span><i class="key line-atp"></i>ATP production</span></div></div>
+        <div class="tip"><strong>Try this:</strong> Set oxygen low and compare ATP output. Then raise temperature—up to a point, motion and enzyme activity increase, but extreme heat disrupts proteins.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Cell Metabolism</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

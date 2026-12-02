@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Meadow Ecosystem</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header><div class="header-top"><p class="eyebrow">Interactive biology</p><button id="theme-toggle" class="theme-toggle" type="button">Use light theme</button></div><h1>Meadow Ecosystem</h1><p class="intro">Explore predator–prey dynamics in a living meadow. Plants feed rabbits, rabbits feed foxes, and drought and habitat capacity reshape the balance.</p></header>
+    <section class="layout">
+      <div class="stage"><div class="stage-heading"><strong>Meadow view</strong><span class="hint">Agents move, eat, reproduce, and lose energy</span></div><div class="canvas-wrap"><canvas id="simulation" aria-label="Animated meadow with grass, rabbits, and foxes"></canvas></div><div class="legend"><span><i class="key plant"></i>Grass</span><span><i class="key rabbit"></i>Rabbit</span><span><i class="key fox"></i>Fox</span></div></div>
+      <aside class="panel">
+        <h2>Environment</h2><p class="panel-intro">Foxes and rabbits are coupled by food availability. As prey become scarce, fox survival falls; fewer foxes allow prey to recover.</p>
+        <div class="control"><div class="control-heading"><label for="grass">Grass growth</label><output id="grass-value">Medium</output></div><input id="grass" type="range" min="0" max="100" value="55"><div class="range-ends"><span>Dry</span><span>Lush</span></div></div>
+        <div class="control"><div class="control-heading"><label for="rabbits">Starting rabbits</label><output id="rabbits-value">35</output></div><input id="rabbits" type="range" min="5" max="80" value="35"><div class="range-ends"><span>Few</span><span>Many</span></div></div>
+        <div class="control"><div class="control-heading"><label for="foxes">Starting foxes</label><output id="foxes-value">6</output></div><input id="foxes" type="range" min="0" max="20" value="6"><div class="range-ends"><span>None</span><span>Many</span></div></div>
+        <div class="control"><div class="control-heading"><label for="drought">Drought</label><output id="drought-value">0%</output></div><input id="drought" type="range" min="0" max="100" value="0"><div class="range-ends"><span>Wet</span><span>Severe</span></div></div>
+        <div class="button-row"><button id="pause" class="primary" type="button">Pause</button><button id="reset" type="button">Reset</button></div>
+        <div class="stats"><div class="stat"><span>Rabbits</span><strong id="stat-rabbits">0</strong></div><div class="stat"><span>Foxes</span><strong id="stat-foxes">0</strong></div><div class="stat"><span>Grass</span><strong id="stat-grass">0%</strong></div></div>
+        <div class="chart-wrap"><canvas id="chart" aria-label="Chart of rabbit and fox populations over time"></canvas><div class="chart-legend"><span><i class="key line-rabbit"></i>Rabbits</span><span><i class="key line-fox"></i>Foxes</span></div></div>
+        <div id="status" class="tip"><strong>Ecological note:</strong> Predator and prey populations often oscillate, but random motion and local encounters make the pattern irregular.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Meadow Ecosystem</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

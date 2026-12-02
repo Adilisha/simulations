@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Circuit Power &amp; Efficiency Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top"><p class="eyebrow">Interactive electrical engineering</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="true">Use light theme</button></div>
+      <h1>Circuit Power &amp; Efficiency Lab</h1>
+      <p class="intro">Build a simple resistive circuit and compare useful load power with power lost inside a battery’s internal resistance.</p>
+    </header>
+    <section class="layout" aria-label="Circuit power simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong id="diagram-title">Series circuit</strong><span class="hint">Animated dots represent conventional current</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Battery and resistor circuit diagram with animated current"></canvas></div>
+        <div class="legend"><span><i class="key wire"></i>Wire</span><span><i class="key battery"></i>Battery</span><span><i class="key resistor"></i>Resistors</span><span><i class="key charge"></i>Current</span></div>
+      </div>
+      <aside class="panel">
+        <h2>Experiment</h2>
+        <p class="panel-intro">An ideal battery delivers all its power to the load. Real internal resistance dissipates some as heat.</p>
+        <div class="control"><div class="control-heading"><label for="topology">Load connection</label></div><select id="topology"><option value="series">Series</option><option value="parallel">Parallel</option></select></div>
+        <div class="control"><div class="control-heading"><label for="voltage">Battery voltage</label><output id="voltage-value" for="voltage">12 V</output></div><input id="voltage" type="range" min="3" max="24" step="1" value="12"><div class="range-ends"><span>3 V</span><span>24 V</span></div></div>
+        <div class="control"><div class="control-heading"><label for="resistance-1">Resistor R₁</label><output id="resistance-1-value" for="resistance-1">12 Ω</output></div><input id="resistance-1" type="range" min="2" max="60" step="1" value="12"><div class="range-ends"><span>2 Ω</span><span>60 Ω</span></div></div>
+        <div class="control"><div class="control-heading"><label for="resistance-2">Resistor R₂</label><output id="resistance-2-value" for="resistance-2">18 Ω</output></div><input id="resistance-2" type="range" min="2" max="60" step="1" value="18"><div class="range-ends"><span>2 Ω</span><span>60 Ω</span></div></div>
+        <div class="control"><div class="control-heading"><label for="internal">Battery internal resistance</label><output id="internal-value" for="internal">1.0 Ω</output></div><input id="internal" type="range" min="0" max="10" step="0.5" value="1"><div class="range-ends"><span>0 Ω</span><span>10 Ω</span></div></div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Load resistance</span><strong id="load-readout">30.0 Ω</strong></div><div class="stat"><span>Circuit current</span><strong id="current-readout">0.39 A</strong></div>
+          <div class="stat"><span>Useful load power</span><strong id="load-power-readout">4.50 W</strong></div><div class="stat"><span>Internal heat loss</span><strong id="loss-readout">0.15 W</strong></div>
+          <div class="stat"><span>Battery input power</span><strong id="input-power-readout">4.65 W</strong></div><div class="stat"><span>Efficiency</span><strong id="efficiency-readout">96.8%</strong></div>
+        </div>
+        <div class="power-bar" aria-label="Useful power and internal loss"><span id="useful-bar"></span><span id="loss-bar"></span></div><div class="bar-labels"><span>Useful load power</span><span>Internal loss</span></div>
+        <div class="button-row"><button id="toggle" class="primary" type="button">Start</button><button id="reset" type="button">Reset</button></div>
+        <div class="tip"><strong>Power balance:</strong> <b>I = V/(R<sub>load</sub> + r)</b>. Useful power is <b>I²R<sub>load</sub></b>; internal loss is <b>I²r</b>. Efficiency is <b>P<sub>load</sub>/(P<sub>load</sub> + P<sub>loss</sub>)</b>. Series resistances add; parallel resistances combine by reciprocals.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Circuit Power &amp; Efficiency</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Population Genetics Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header><div class="header-top"><p class="eyebrow">Interactive biology</p><button id="theme-toggle" class="theme-toggle" type="button">Use light theme</button></div><h1>Population Genetics Lab</h1><p class="intro">Watch allele frequencies change across generations. Selective advantage and random mating let you compare evolution with the conditions for Hardy–Weinberg equilibrium.</p></header>
+    <section class="layout">
+      <div class="stage"><div class="stage-heading"><strong>Population view</strong><span class="hint">Purple = AA · Blue = Aa · Pale = aa</span></div><div class="canvas-wrap"><canvas id="simulation" aria-label="Animated population of organisms with different genotypes"></canvas><div id="generation" class="generation-badge">Generation 0</div></div><div class="legend"><span><i class="key aa"></i>AA</span><span><i class="key aa2"></i>Aa</span><span><i class="key aarecessive"></i>aa</span></div></div>
+      <aside class="panel">
+        <h2>Genetic parameters</h2><p class="panel-intro">The A allele is favored by the selected phenotype. Each generation, 200 offspring are sampled at random from the allele frequencies of survivors.</p>
+        <div class="control"><div class="control-heading"><label for="initial-a">Initial A frequency</label><output id="initial-a-value">50%</output></div><input id="initial-a" type="range" min="5" max="95" value="50"><div class="range-ends"><span>Mostly a</span><span>Mostly A</span></div></div>
+        <div class="control"><div class="control-heading"><label for="selection">Selection advantage</label><output id="selection-value">20%</output></div><input id="selection" type="range" min="0" max="80" value="20"><div class="range-ends"><span>None</span><span>Strong</span></div></div>
+        <div class="control"><div class="control-heading"><label for="mutate">A ↔ a mutation</label><output id="mutate-value">0.5%</output></div><input id="mutate" type="range" min="0" max="5" value=".5" step=".1"><div class="range-ends"><span>None</span><span>High</span></div></div>
+        <div class="control"><div class="control-heading"><label for="bottleneck">Bottleneck size</label><output id="bottleneck-value">200</output></div><input id="bottleneck" type="range" min="40" max="200" value="200" step="10"><div class="range-ends"><span>Small</span><span>Large</span></div></div>
+        <div class="button-row"><button id="pause" class="primary" type="button">Pause</button><button id="reset" type="button">Reset</button></div>
+        <div class="stats"><div class="stat"><span>A frequency</span><strong id="stat-a">50%</strong></div><div class="stat"><span>AA / Aa / aa</span><strong id="stat-types">25/50/25</strong></div><div class="stat"><span>Generation</span><strong id="stat-gen">0</strong></div></div>
+        <div class="chart-wrap"><canvas id="chart" aria-label="Chart of allele and phenotype frequencies over generations"></canvas><div class="chart-legend"><span><i class="key line-a"></i>A allele</span><span><i class="key line-dominant"></i>AA phenotype</span></div></div>
+        <div class="tip"><strong>Try this:</strong> Set selection to 0 and mutation to 0. Random samples will then approximate Hardy–Weinberg proportions, with drift becoming stronger in a smaller population.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Population Genetics</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

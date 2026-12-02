@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef4ff">
+  <title>Electric Circuit Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top">
+        <p class="eyebrow">Interactive physics</p>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use light theme</button>
+      </div>
+      <h1>Electric Circuit Lab</h1>
+      <p class="intro">Compare series and parallel circuits. Change the battery and resistors to explore how equivalent resistance, current, and power respond.</p>
+    </header>
+
+    <section class="layout" aria-label="Electric circuit simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong id="diagram-title">Series circuit</strong><span class="hint">Moving dots show conventional current</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Animated diagram of a battery connected to resistors"></canvas></div>
+        <div class="legend" aria-label="Circuit legend">
+          <span><i class="key wire"></i>Wire</span><span><i class="key battery"></i>Battery</span><span><i class="key resistor"></i>Resistor</span><span><i class="key charge"></i>Current</span>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Circuit controls and readings">
+        <h2>Experiment</h2>
+        <p class="panel-intro">The battery drives charge around a closed path. The arrangement of resistors determines how the current is shared.</p>
+        <div class="control">
+          <div class="control-heading"><label for="topology">Connection</label></div>
+          <select id="topology">
+            <option value="series">Series</option>
+            <option value="parallel">Parallel</option>
+          </select>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="voltage">Battery voltage</label><output id="voltage-value" for="voltage">9 V</output></div>
+          <input id="voltage" type="range" min="1" max="24" step="1" value="9">
+          <div class="range-ends"><span>1 V</span><span>24 V</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="resistance-1">Resistor R₁</label><output id="resistance-1-value" for="resistance-1">18 Ω</output></div>
+          <input id="resistance-1" type="range" min="2" max="100" step="1" value="18">
+          <div class="range-ends"><span>2 Ω</span><span>100 Ω</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="resistance-2">Resistor R₂</label><output id="resistance-2-value" for="resistance-2">12 Ω</output></div>
+          <input id="resistance-2" type="range" min="2" max="100" step="1" value="12">
+          <div class="range-ends"><span>2 Ω</span><span>100 Ω</span></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Equivalent resistance</span><strong id="equivalent-readout">30.0 Ω</strong></div>
+          <div class="stat"><span>Total current</span><strong id="current-readout">0.30 A</strong></div>
+          <div class="stat"><span>Branch currents</span><strong id="branch-readout">0.30 / 0.30 A</strong></div>
+          <div class="stat"><span>Total power</span><strong id="power-readout">2.70 W</strong></div>
+        </div>
+        <div class="button-row">
+          <button id="toggle" class="primary" type="button">Pause</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <div class="tip"><strong>Ohm’s law:</strong> <b>I = V / R</b>. In series, resistances add and the same current flows through each: <b>Rₑq = R₁ + R₂</b>. In parallel, each branch has the same voltage and <b>1/Rₑq = 1/R₁ + 1/R₂</b>. Power is <b>P = V × I</b>.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Electric Circuit Lab</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef4ff">
+  <title>Sampling & Statistics Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top"><p class="eyebrow">Interactive mathematics · Statistics</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use light theme</button></div>
+      <h1>Sampling &amp; Statistics Lab</h1>
+      <p class="intro">Draw random samples from a normal population and watch the distribution of sample means take shape.</p>
+    </header>
+    <section class="layout" aria-label="Sampling distribution simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong>Population and sample means</strong><span class="hint">New random samples on each run</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Normal population curve with selected sample and a histogram of repeated sample means"></canvas></div>
+        <div class="legend"><span><i class="key population"></i>Population model</span><span><i class="key means"></i>Sample means</span><span><i class="key mean"></i>Population mean</span></div>
+      </div>
+      <aside class="panel" aria-label="Statistics controls and readings">
+        <h2>Set up the experiment</h2>
+        <p class="panel-intro">Each observation is drawn from a normal population. Compare one sample with the means from many repeated samples.</p>
+        <div class="control">
+          <div class="control-heading"><label for="population-mean">Population mean (μ)</label><output id="mean-value" for="population-mean">0</output></div>
+          <input id="population-mean" type="range" min="-5" max="5" step="0.5" value="0">
+          <div class="range-ends"><span>−5</span><span>5</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="population-sd">Population spread (σ)</label><output id="sd-value" for="population-sd">1.5</output></div>
+          <input id="population-sd" type="range" min="0.5" max="3" step="0.1" value="1.5">
+          <div class="range-ends"><span>0.5</span><span>3</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="sample-size">Observations per sample (n)</label><output id="size-value" for="sample-size">8</output></div>
+          <input id="sample-size" type="range" min="2" max="40" step="1" value="8">
+          <div class="range-ends"><span>2</span><span>40</span></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Latest sample mean</span><strong id="sample-mean">—</strong></div>
+          <div class="stat"><span>Latest sample SD</span><strong id="sample-sd">—</strong></div>
+          <div class="stat"><span>Theoretical SE (σ / √n)</span><strong id="standard-error">0.53</strong></div>
+          <div class="stat"><span>Repeated samples</span><strong id="replicate-count">0</strong></div>
+        </div>
+        <div class="button-row"><button id="draw-sample" class="primary" type="button">Draw one sample</button><button id="run-samples" type="button">Run 100 samples</button></div>
+        <button id="reset" class="reset-button" type="button">Reset experiment</button>
+        <div class="tip"><strong>Observe:</strong> Larger samples usually give means closer to μ. The expected spread of sample means is the standard error, σ / √n.</div>
+      </aside>
+    </section>
+    <section class="explanation" aria-labelledby="idea-title">
+      <h2 id="idea-title">Why sample means vary less</h2>
+      <p>A sample mean estimates the population mean, but a different random sample gives a different result. For independent observations with population standard deviation <strong>σ</strong>, the standard deviation of sample means is <strong>σ / √n</strong>. This is the standard error. Increase n and the distribution of sample means narrows, even though the population itself has not changed.</p>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Sampling &amp; Statistics</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

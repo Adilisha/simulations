@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Simple Machines Efficiency Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top"><p class="eyebrow">Interactive mechanical engineering</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="true">Use light theme</button></div>
+      <h1>Simple Machines Efficiency Lab</h1>
+      <p class="intro">Lift a load with a lever or pulley. Explore how mechanical advantage reduces effort and how friction affects useful work.</p>
+    </header>
+    <section class="layout" aria-label="Simple machine simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong id="diagram-title">Lever</strong><span class="hint">The load rises while the machine runs</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Animated lever or pulley lifting a load"></canvas></div>
+        <div class="legend"><span><i class="key input"></i>Input effort</span><span><i class="key output"></i>Load force</span><span><i class="key machine"></i>Machine parts</span></div>
+      </div>
+      <aside class="panel">
+        <h2>Experiment</h2>
+        <p class="panel-intro">Ideal machines trade force for distance. Real machines lose some input work to friction.</p>
+        <div class="control"><div class="control-heading"><label for="machine">Machine</label></div><select id="machine"><option value="lever">Lever</option><option value="pulley">Block and tackle</option></select></div>
+        <div class="control" id="lever-control"><div class="control-heading"><label for="arm">Effort arm ÷ load arm</label><output id="arm-value" for="arm">3.0×</output></div><input id="arm" type="range" min="1" max="5" step="0.1" value="3"><div class="range-ends"><span>1×</span><span>5×</span></div></div>
+        <div class="control" id="pulley-control" hidden><div class="control-heading"><label for="strands">Supporting rope strands</label><output id="strands-value" for="strands">4</output></div><input id="strands" type="range" min="2" max="6" step="1" value="4"><div class="range-ends"><span>2 strands</span><span>6 strands</span></div></div>
+        <div class="control"><div class="control-heading"><label for="mass">Load mass</label><output id="mass-value" for="mass">20 kg</output></div><input id="mass" type="range" min="5" max="100" step="1" value="20"><div class="range-ends"><span>5 kg</span><span>100 kg</span></div></div>
+        <div class="control"><div class="control-heading"><label for="efficiency">Machine efficiency</label><output id="efficiency-value" for="efficiency">80%</output></div><input id="efficiency" type="range" min="40" max="100" step="1" value="80"><div class="range-ends"><span>40%</span><span>100% ideal</span></div></div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Ideal advantage</span><strong id="ma-readout">3.0×</strong></div><div class="stat"><span>Load force</span><strong id="load-readout">196 N</strong></div>
+          <div class="stat"><span>Effort required</span><strong id="effort-readout">81.8 N</strong></div><div class="stat"><span>Input distance / 1 m rise</span><strong id="distance-readout">3.00 m</strong></div>
+        </div>
+        <div class="button-row"><button id="toggle" class="primary" type="button">Start</button><button id="reset" type="button">Reset</button></div>
+        <div class="tip"><strong>Work model:</strong> Ideal mechanical advantage <b>IMA = input distance / output distance</b>. Required effort is <b>load force ÷ (IMA × efficiency)</b>. For a lever, IMA is the effort-arm to load-arm ratio; for an ideal pulley, it is the number of supporting strands. Efficiency compares useful output work to input work.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Simple Machines Efficiency</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

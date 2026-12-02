@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Plate Tectonics — Earth Science</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="../README.md" aria-label="Earth Science home"><span class="brand-mark">✦</span> FIELD<span>NOTES</span></a>
+      <nav aria-label="Practical navigation"><a href="../astronomy/index.html">Astronomy</a><a href="../climate/index.html">Climate</a><a class="active" href="index.html">Geology</a></nav>
+      <span class="edition">INTERACTIVE PRACTICALS <i></i></span>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow"><span>03</span> / GEOLOGY</p><h1>Moving <em>plates.</em></h1><p class="dek">Set tectonic plates in motion. Compare the landscapes and geologic activity at three kinds of plate boundary.</p></div>
+      <div class="lesson-chip"><span>◈</span><div><b>Earth in motion</b><small>Explore a plate boundary</small></div></div>
+    </section>
+    <section class="workspace" aria-label="Plate tectonics simulation">
+      <div class="visual-panel">
+        <div class="panel-heading"><div><span class="live-dot"></span> PLATE BOUNDARY CROSS-SECTION</div><span class="scale-label">SCHEMATIC</span></div>
+        <div class="canvas-wrap"><canvas id="tectonicsCanvas" aria-label="Animated cross-section showing moving tectonic plates"></canvas><div class="canvas-caption"><span>CRUST &amp; LITHOSPHERE</span><span id="boundaryCaption">CONVERGENT BOUNDARY</span></div></div>
+        <div class="chart-panel"><div class="chart-title"><span>RELATIVE PLATE POSITION</span><span id="chartStatus">MODEL TIME · 0 Ma</span></div><canvas id="motionChart" aria-label="Chart of cumulative plate movement through simulated time"></canvas></div>
+        <p class="model-note"><b>Driven by Earth’s interior</b><span>Heat moves the mantle very slowly. Over geologic time, that motion carries rigid plates across the surface.</span></p>
+      </div>
+      <aside class="control-panel">
+        <div class="panel-heading"><span>MODEL CONTROLS</span><span class="control-index">C / 03</span></div>
+        <label class="field-label" for="boundary">BOUNDARY TYPE</label>
+        <select id="boundary"><option value="convergent" selected>Convergent · collide</option><option value="divergent">Divergent · separate</option><option value="transform">Transform · slide past</option></select>
+        <div class="slider-block"><div class="slider-label"><label for="rate">PLATE MOTION RATE</label><output id="rateOut">5.0 cm/yr</output></div><input id="rate" type="range" min="1" max="12" step="0.5" value="5"><div class="range-ends"><span>SLOW</span><span>FAST</span></div></div>
+        <div class="slider-block"><div class="slider-label"><label for="timeScale">GEOLOGIC TIME</label><output id="timeScaleOut">1.0×</output></div><input id="timeScale" type="range" min="0.25" max="3" step="0.25" value="1"><div class="range-ends"><span>250 kyr/s</span><span>3 Myr/s</span></div></div>
+        <div class="button-row"><button id="playButton" class="primary" type="button" aria-pressed="false"><span id="playIcon">Ⅱ</span> <span id="playText">Pause</span></button><button id="resetButton" class="secondary" type="button">↺ <span>Reset</span></button></div>
+        <div class="readings"><div class="readings-heading">LIVE READINGS <span>● LIVE</span></div><div class="reading-grid"><article><small>BOUNDARY MOTION</small><strong id="motionReading">Convergence</strong></article><article><small>RELATIVE SPEED</small><strong id="speedReading">5 <i>cm/yr</i></strong></article><article><small>TIME ELAPSED</small><strong id="timeReading">0 <i>Ma</i></strong></article><article><small>LANDSCAPE</small><strong id="featureReading">Mountain arc</strong></article></div></div>
+        <details class="learn-more"><summary>What happens at each boundary?</summary><p>Convergent plates collide (often creating mountains, volcanoes, or subduction zones); divergent plates pull apart (forming ridges or rifts); transform plates slide sideways, building stress that can be released in earthquakes.</p></details>
+      </aside>
+    </section>
+    <footer class="sim-bar"><span class="sim-title">Plate Tectonics</span><div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div></footer>
+  </main>
+</body>
+</html>

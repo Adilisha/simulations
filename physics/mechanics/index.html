@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef4ff">
+  <title>Forces on a Ramp Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top">
+        <div class="brand"><p class="eyebrow">Interactive physics</p></div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use light theme</button>
+      </div>
+      <h1>Forces on a Ramp Lab</h1>
+      <p class="intro">Change the ramp angle, block mass, and surface friction. Watch gravity pull the block downhill when the slope is steep enough to overcome friction.</p>
+    </header>
+
+    <section class="layout" aria-label="Forces on a ramp simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong>Inclined plane</strong><span class="hint">The block starts near the top of the ramp</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Animated block sliding down an inclined plane with force vectors"></canvas></div>
+        <div class="legend" aria-label="Force legend">
+          <span><i class="key gravity"></i>Gravity along ramp</span><span><i class="key friction"></i>Friction</span><span><i class="key normal"></i>Normal force</span>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Ramp controls and readings">
+        <h2>Experiment</h2>
+        <p class="panel-intro">The component of gravity parallel to the slope competes with friction. The block stays at rest if friction can balance it.</p>
+        <div class="control">
+          <div class="control-heading"><label for="angle">Ramp angle</label><output id="angle-value" for="angle">25°</output></div>
+          <input id="angle" type="range" min="5" max="45" step="1" value="25">
+          <div class="range-ends"><span>5°</span><span>45°</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="mass">Block mass</label><output id="mass-value" for="mass">2.0 kg</output></div>
+          <input id="mass" type="range" min="0.5" max="10" step="0.5" value="2">
+          <div class="range-ends"><span>0.5 kg</span><span>10 kg</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="friction">Friction coefficient</label><output id="friction-value" for="friction">0.30</output></div>
+          <input id="friction" type="range" min="0" max="0.8" step="0.05" value="0.3">
+          <div class="range-ends"><span>0 (smooth)</span><span>0.80 (rough)</span></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Acceleration</span><strong id="acceleration-readout">—</strong></div>
+          <div class="stat"><span>Speed</span><strong id="speed-readout">0.00 m/s</strong></div>
+          <div class="stat"><span>Net force</span><strong id="force-readout">—</strong></div>
+          <div class="stat"><span>Motion</span><strong id="state-readout">At rest</strong></div>
+        </div>
+        <div class="button-row">
+          <button id="toggle" class="primary" type="button">Start</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <div class="tip"><strong>Model:</strong> Down-slope gravity is <b>mg sin θ</b>, while kinetic friction is <b>μmg cos θ</b>. When sliding, <b>a = g(sin θ − μ cos θ)</b>. Mass changes the force, but cancels from the acceleration.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Forces on a Ramp</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

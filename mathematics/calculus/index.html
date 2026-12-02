@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef4ff">
+  <title>Derivative & Tangent Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top"><p class="eyebrow">Interactive mathematics · Calculus</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use light theme</button></div>
+      <h1>Derivative &amp; Tangent Lab</h1>
+      <p class="intro">Choose a curve and move the point of interest. See how the derivative gives the tangent line's instantaneous slope.</p>
+    </header>
+    <section class="layout" aria-label="Derivative simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong>Curve and tangent</strong><span class="hint">Drag the x-position slider</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Function curve with tangent and finite-difference secant at the selected point"></canvas></div>
+        <div class="legend"><span><i class="key curve"></i>f(x)</span><span><i class="key tangent"></i>Tangent</span><span><i class="key secant"></i>Secant step</span></div>
+      </div>
+      <aside class="panel" aria-label="Calculus controls and readings">
+        <h2>Explore a derivative</h2>
+        <p class="panel-intro">The tangent line touches the curve at the chosen x. A short secant step estimates its slope.</p>
+        <div class="control">
+          <div class="control-heading"><label for="function">Function</label></div>
+          <select id="function">
+            <option value="quadratic">Parabola · x² / 4</option>
+            <option value="sine">Sine wave · sin(x)</option>
+            <option value="cubic">Cubic · 0.12x³ − 0.5x</option>
+          </select>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="position">Point (x)</label><output id="position-value" for="position">1</output></div>
+          <input id="position" type="range" min="-5" max="5" step="0.1" value="1">
+          <div class="range-ends"><span>−5</span><span>5</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="step">Secant step (Δx)</label><output id="step-value" for="step">0.5</output></div>
+          <input id="step" type="range" min="0.1" max="1.5" step="0.1" value="0.5">
+          <div class="range-ends"><span>0.1</span><span>1.5</span></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Function value f(x)</span><strong id="function-value">0.25</strong></div>
+          <div class="stat"><span>Derivative f′(x)</span><strong id="derivative-value">0.50</strong></div>
+          <div class="stat"><span>Secant slope estimate</span><strong id="secant-value">0.75</strong></div>
+          <div class="stat"><span>Tangent equation</span><strong id="tangent-equation">y = 0.50x − 0.25</strong></div>
+        </div>
+        <button id="reset" type="button">Reset experiment</button>
+        <div class="tip"><strong>Try this:</strong> Reduce Δx. The secant line's slope approaches the derivative as the step gets smaller.</div>
+      </aside>
+    </section>
+    <section class="explanation" aria-labelledby="idea-title">
+      <h2 id="idea-title">From secant to tangent</h2>
+      <p>A secant line connects two points on a curve, and its slope is <strong>[f(x + Δx) − f(x)] / Δx</strong>. As Δx approaches zero, that average rate of change approaches the derivative <strong>f′(x)</strong>, the instantaneous rate of change. The tangent line at the selected point is <strong>y = f(x) + f′(x)(X − x)</strong>.</p>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Derivative &amp; Tangent</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Bridge Loads & Bending Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top"><p class="eyebrow">Interactive civil engineering</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="true">Use light theme</button></div>
+      <h1>Bridge Loads &amp; Bending Lab</h1>
+      <p class="intro">Place a moving load on a simply supported bridge and see how its position changes the support reactions and bending moment.</p>
+    </header>
+    <section class="layout" aria-label="Bridge load simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong>Simply supported beam</strong><span class="hint">The load travels along the span when running</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Bridge beam with supports, a movable load, and bending diagram"></canvas></div>
+        <div class="legend"><span><i class="key load"></i>Applied load</span><span><i class="key reaction"></i>Support reaction</span><span><i class="key moment"></i>Bending diagram</span></div>
+      </div>
+      <aside class="panel">
+        <h2>Experiment</h2>
+        <p class="panel-intro">A point load is shared by the two supports. Moving it toward one end increases that support’s reaction.</p>
+        <div class="control"><div class="control-heading"><label for="load">Load</label><output id="load-value" for="load">20 kN</output></div><input id="load" type="range" min="5" max="100" step="1" value="20"><div class="range-ends"><span>5 kN</span><span>100 kN</span></div></div>
+        <div class="control"><div class="control-heading"><label for="position">Load position</label><output id="position-value" for="position">50% of span</output></div><input id="position" type="range" min="5" max="95" step="1" value="50"><div class="range-ends"><span>Left support</span><span>Right support</span></div></div>
+        <div class="control"><div class="control-heading"><label for="span">Bridge span</label><output id="span-value" for="span">20 m</output></div><input id="span" type="range" min="10" max="40" step="1" value="20"><div class="range-ends"><span>10 m</span><span>40 m</span></div></div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Left reaction</span><strong id="left-readout">10.0 kN</strong></div><div class="stat"><span>Right reaction</span><strong id="right-readout">10.0 kN</strong></div>
+          <div class="stat"><span>Peak moment</span><strong id="moment-readout">100.0 kN·m</strong></div><div class="stat"><span>Load location</span><strong id="location-readout">10.0 m</strong></div>
+        </div>
+        <div class="button-row"><button id="toggle" class="primary" type="button">Start</button><button id="reset" type="button">Reset</button></div>
+        <div class="tip"><strong>Statics model:</strong> For a point load <b>P</b> at distance <b>a</b> on a span <b>L</b>, the reactions are <b>R<sub>right</sub> = Pa/L</b> and <b>R<sub>left</sub> = P − R<sub>right</sub></b>. The peak moment under the load is <b>M = Pa(L − a)/L</b>. The exaggerated bending shape is illustrative, not to scale.</div>
+      </aside>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Bridge Loads &amp; Bending</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

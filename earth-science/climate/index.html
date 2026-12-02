@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Climate Balance — Earth Science</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="../README.md" aria-label="Earth Science home"><span class="brand-mark">✦</span> FIELD<span>NOTES</span></a>
+      <nav aria-label="Practical navigation"><a href="../astronomy/index.html">Astronomy</a><a class="active" href="index.html">Climate</a><a href="../geology/index.html">Geology</a></nav>
+      <span class="edition">INTERACTIVE PRACTICALS <i></i></span>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow"><span>02</span> / CLIMATE SCIENCE</p><h1>Climate <em>balance.</em></h1><p class="dek">Follow energy from the Sun to Earth and back to space. Experiment with the factors that shape our planet’s temperature.</p></div>
+      <div class="lesson-chip"><span>☼</span><div><b>Energy in, energy out</b><small>A simple climate model</small></div></div>
+    </section>
+    <section class="workspace" aria-label="Climate energy balance simulation">
+      <div class="visual-panel">
+        <div class="panel-heading"><div><span class="live-dot"></span> PLANETARY ENERGY BUDGET</div><span class="scale-label">SCHEMATIC</span></div>
+        <div class="canvas-wrap"><canvas id="climateCanvas" aria-label="Animated diagram of incoming sunlight and outgoing infrared heat"></canvas><div class="canvas-caption"><span>INCOMING SHORTWAVE</span><span>OUTGOING INFRARED</span></div></div>
+        <div class="chart-panel"><div class="chart-title"><span>GLOBAL MEAN TEMPERATURE</span><span id="chartStatus">MODEL EQUILIBRIUM</span></div><canvas id="temperatureChart" aria-label="Climate model temperature over simulated time"></canvas></div>
+        <p class="model-note"><b>Energy balance</b><span>Earth warms when absorbed sunlight exceeds outgoing heat, and cools when more energy escapes than arrives.</span></p>
+      </div>
+      <aside class="control-panel">
+        <div class="panel-heading"><span>MODEL CONTROLS</span><span class="control-index">B / 03</span></div>
+        <div class="slider-block"><div class="slider-label"><label for="greenhouse">GREENHOUSE GASES</label><output id="greenhouseOut">1.2×</output></div><input id="greenhouse" type="range" min="0" max="2" step="0.05" value="1.2"><div class="range-ends"><span>LESS TRAPPING</span><span>MORE TRAPPING</span></div></div>
+        <div class="slider-block"><div class="slider-label"><label for="sunlight">SOLAR INPUT</label><output id="sunlightOut">1361 W/m²</output></div><input id="sunlight" type="range" min="1100" max="1500" step="5" value="1361"><div class="range-ends"><span>DIMMER SUN</span><span>BRIGHTER SUN</span></div></div>
+        <div class="slider-block"><div class="slider-label"><label for="albedo">PLANETARY REFLECTIVITY</label><output id="albedoOut">0.30</output></div><input id="albedo" type="range" min="0.05" max="0.8" step="0.01" value="0.3"><div class="range-ends"><span>DARK SURFACE</span><span>BRIGHT SURFACE</span></div></div>
+        <div class="button-row"><button id="playButton" class="primary" type="button" aria-pressed="false"><span id="playIcon">Ⅱ</span> <span id="playText">Pause</span></button><button id="resetButton" class="secondary" type="button">↺ <span>Reset</span></button></div>
+        <div class="readings"><div class="readings-heading">LIVE READINGS <span>● LIVE</span></div><div class="reading-grid"><article><small>MODEL TEMPERATURE</small><strong id="tempReading">— <i>°C</i></strong></article><article><small>ABSORBED SUNLIGHT</small><strong id="absorbedReading">— <i>W/m²</i></strong></article><article><small>OUTGOING HEAT</small><strong id="outgoingReading">— <i>W/m²</i></strong></article><article><small>CHANGE FROM TODAY</small><strong id="changeReading">— <i>°C</i></strong></article></div></div>
+        <details class="learn-more"><summary>What does albedo mean?</summary><p>Albedo is the fraction of sunlight a surface reflects. Fresh snow and clouds have high albedo; dark ocean and forests absorb more incoming sunlight.</p></details>
+      </aside>
+    </section>
+    <footer class="sim-bar"><span class="sim-title">Climate Balance</span><div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div></footer>
+  </main>
+</body>
+</html>

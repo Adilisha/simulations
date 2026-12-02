@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef4ff">
+  <title>Linear Function Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../shared/experiment-frame.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="header-top">
+        <p class="eyebrow">Interactive mathematics · Algebra</p>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Use light theme</button>
+      </div>
+      <h1>Linear Function Explorer</h1>
+      <p class="intro">Change the slope and intercept, then trace how each input maps to an output on the graph of a straight line.</p>
+    </header>
+    <section class="layout" aria-label="Linear function simulation">
+      <div class="stage">
+        <div class="stage-heading"><strong>Coordinate plane</strong><span class="hint">Graph of y = mx + b</span></div>
+        <div class="canvas-wrap"><canvas id="simulation" aria-label="Graph of a linear function with its intercepts and a selected point"></canvas></div>
+        <div class="legend"><span><i class="key line"></i>Function</span><span><i class="key point"></i>Selected input</span><span><i class="key intercept"></i>Intercepts</span></div>
+      </div>
+      <aside class="panel" aria-label="Function controls and readings">
+        <h2>Build a line</h2>
+        <p class="panel-intro">The slope tells how much y changes for each one-unit step in x. The intercept sets where the line crosses the y-axis.</p>
+        <div class="control">
+          <div class="control-heading"><label for="slope">Slope (m)</label><output id="slope-value" for="slope">1.0</output></div>
+          <input id="slope" type="range" min="-4" max="4" step="0.1" value="1">
+          <div class="range-ends"><span>−4</span><span>4</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="intercept">y-intercept (b)</label><output id="intercept-value" for="intercept">0</output></div>
+          <input id="intercept" type="range" min="-8" max="8" step="0.5" value="0">
+          <div class="range-ends"><span>−8</span><span>8</span></div>
+        </div>
+        <div class="control">
+          <div class="control-heading"><label for="input-x">Input (x)</label><output id="input-value" for="input-x">2</output></div>
+          <input id="input-x" type="range" min="-10" max="10" step="0.5" value="2">
+          <div class="range-ends"><span>−10</span><span>10</span></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Function rule</span><strong id="rule">y = x</strong></div>
+          <div class="stat"><span>Output at x</span><strong id="output">2</strong></div>
+          <div class="stat"><span>x-intercept</span><strong id="x-intercept">0</strong></div>
+          <div class="stat"><span>Rate of change</span><strong id="rate">+1 y / x</strong></div>
+        </div>
+        <button id="reset" type="button">Reset experiment</button>
+        <div class="tip"><strong>Try this:</strong> Keep b fixed and change m. A negative slope falls from left to right; a slope of zero makes a horizontal line.</div>
+      </aside>
+    </section>
+    <section class="explanation" aria-labelledby="idea-title">
+      <h2 id="idea-title">The idea behind the graph</h2>
+      <p>A linear function has the form <strong>y = mx + b</strong>. The coefficient <em>m</em> is the slope (rise divided by run), while <em>b</em> is the value of y when x = 0. Every point on the line satisfies the rule. When m is not zero, the x-intercept is the input that makes y equal zero: <strong>x = −b / m</strong>.</p>
+    </section>
+    <footer class="sim-bar">
+      <span class="sim-title">Linear Function Explorer</span>
+      <div class="sim-bar-actions"><img class="logo" src="../../logo-light.png" alt="Simulations logo"></div>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
