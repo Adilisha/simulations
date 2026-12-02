@@ -27,9 +27,9 @@
     }
 
     .wrap {
-      max-width: 960px;
+      width: min(100%, 960px);
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 32px) 64px;
     }
 
     header {
@@ -40,8 +40,9 @@
     }
 
     header img {
-      width: 56px;
+      width: min(236px, 48vw);
       height: auto;
+      border-radius: 6px;
     }
 
     h1 {
@@ -67,7 +68,8 @@
 
     .grid {
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
       margin-bottom: 28px;
     }
 
@@ -85,6 +87,17 @@
     a.sim:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
+    }
+
+    @media (max-width: 520px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      header img {
+        width: min(210px, 72vw);
+      }
     }
 
     a.sim strong {
@@ -126,6 +139,14 @@
           <strong>Magnet &amp; Compass</strong>
           <span>Magnetic fields and direction</span>
         </a>
+        <a class="sim" href="physics/electricity/index.html">
+          <strong>Electric Circuit Lab</strong>
+          <span>Compare current and resistance in series and parallel circuits</span>
+        </a>
+        <a class="sim" href="physics/mechanics/index.html">
+          <strong>Forces on a Ramp</strong>
+          <span>Explore gravity, friction, and motion on an inclined plane</span>
+        </a>
       </div>
     </section>
 
@@ -157,6 +178,72 @@
         <a class="sim" href="biology/evolution/index.html">
           <strong>Evolution</strong>
           <span>Selection and population change</span>
+        </a>
+        <a class="sim" href="biology/cell-biology/index.html">
+          <strong>Cell Metabolism</strong>
+          <span>Explore how cells use glucose and oxygen to produce ATP</span>
+        </a>
+        <a class="sim" href="biology/ecology/index.html">
+          <strong>Meadow Ecosystem</strong>
+          <span>Observe how plants, rabbits, and foxes interact</span>
+        </a>
+        <a class="sim" href="biology/genetics/index.html">
+          <strong>Population Genetics</strong>
+          <span>Explore how selection and mutation change allele frequencies</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Earth Science</h2>
+      <div class="grid">
+        <a class="sim" href="earth-science/astronomy/index.html">
+          <strong>Orbit Lab</strong>
+          <span>Explore orbital distance, speed, and eccentricity</span>
+        </a>
+        <a class="sim" href="earth-science/climate/index.html">
+          <strong>Climate Balance</strong>
+          <span>Investigate sunlight, reflectivity, and greenhouse warming</span>
+        </a>
+        <a class="sim" href="earth-science/geology/index.html">
+          <strong>Plate Tectonics</strong>
+          <span>Compare convergent, divergent, and transform boundaries</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Engineering</h2>
+      <div class="grid">
+        <a class="sim" href="engineering/civil/index.html">
+          <strong>Bridge Loads &amp; Bending</strong>
+          <span>See how a moving load changes support reactions and bending</span>
+        </a>
+        <a class="sim" href="engineering/electrical/index.html">
+          <strong>Circuit Power &amp; Efficiency</strong>
+          <span>Compare useful power and internal battery losses</span>
+        </a>
+        <a class="sim" href="engineering/mechanical/index.html">
+          <strong>Simple Machines Efficiency</strong>
+          <span>Explore effort, mechanical advantage, and friction</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mathematics</h2>
+      <div class="grid">
+        <a class="sim" href="mathematics/algebra/index.html">
+          <strong>Linear Function Explorer</strong>
+          <span>Change slope and intercept and trace a point on the graph</span>
+        </a>
+        <a class="sim" href="mathematics/calculus/index.html">
+          <strong>Derivative &amp; Tangent</strong>
+          <span>Compare a curve's tangent with a nearby secant line</span>
+        </a>
+        <a class="sim" href="mathematics/statistics/index.html">
+          <strong>Sampling &amp; Statistics</strong>
+          <span>Explore how sample means vary across repeated samples</span>
         </a>
       </div>
     </section>
