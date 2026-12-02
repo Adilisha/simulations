@@ -28,7 +28,7 @@ const statusEl = document.querySelector("#status");
 const KW = 1e-14;
 const ACETIC_KA = 1.8e-5;
 
-let theme = localStorage.getItem("titration-theme") === "dark" ? "dark" : "light";
+let theme = localStorage.getItem("titration-theme") === "light" ? "light" : "dark";
 let analyteType = "strong-acid";
 let analyteMolarity = 0.10;
 let analyteVolume = 25;

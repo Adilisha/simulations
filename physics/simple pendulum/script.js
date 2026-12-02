@@ -27,7 +27,7 @@ const state = {
   lastTimestamp: performance.now()
 };
 
-let theme = localStorage.getItem("pendulum-theme") === "dark" ? "dark" : "light";
+let theme = localStorage.getItem("pendulum-theme") === "light" ? "light" : "dark";
 
 function toRadians(deg) {
   return (deg * Math.PI) / 180;

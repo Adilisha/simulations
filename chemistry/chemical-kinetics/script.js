@@ -26,7 +26,7 @@
   const clearTrialsButton = document.querySelector("#clear-trials");
   const trialsBody = document.querySelector("#trials-body");
 
-  let theme = localStorage.getItem("kinetics-theme") === "dark" ? "dark" : "light";
+  let theme = localStorage.getItem("kinetics-theme") === "light" ? "light" : "dark";
   let initialA = 0.10;
   let initialB = 0.10;
   let temperature = 298;
