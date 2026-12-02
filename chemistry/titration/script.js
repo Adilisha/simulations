@@ -27,7 +27,7 @@
       const ACETIC_KA = 1.8e-5;
       const DROP_VOLUME = 0.05;
 
-      let theme = localStorage.getItem("titration-theme") === "light" ? "light" : "dark";
+      let theme = "light";
       let analyteType = "strong-acid";
       let analyteMolarity = 0.10;
       let analyteVolume = 25;

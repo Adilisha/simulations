@@ -12,7 +12,7 @@
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
       const initialState = { angle: 0, strength: 70, magnetX: 0.43, magnetY: 0.5 };
-      let theme = localStorage.getItem("magnet-compass-theme") === "light" ? "light" : "dark";
+      let theme = "light";
       let angle = initialState.angle;
       let strength = initialState.strength;
       let magnet = { x: 0, y: 0 };

@@ -1,3 +1,188 @@
+:root {
+  color-scheme: light;
+  --page: #f3f6fb;
+  --page-background: #f3f6fb;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f8fafc;
+  --canvas: #edf2f8;
+  --canvas-background: #edf2f8;
+  --text: #1c2b3d;
+  --muted: #596b7d;
+  --muted-text: #596b7d;
+  --label: #31465c;
+  --subtle: #718397;
+  --border: #d7e0e9;
+  --line: #d7e0e9;
+  --divider: #e5ebf1;
+  --button: #ffffff;
+  --button-border: #cad5df;
+  --hover: #f2f7fa;
+  --tip: #f1f6f7;
+  --tip-text: #506675;
+  --accent: #318b82;
+  --output: #287c74;
+  --range: #8a9bac;
+  --glow: rgba(49, 139, 130, .08);
+  --grid: #dfe7ed;
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+:root[data-theme="light"][data-context="biology"],
+:root[data-theme="light"][data-context="ecology"] {
+  --page: #f2f7ed;
+  --page-background: #f2f7ed;
+  --bg: #f2f7ed;
+  --canvas: #e8f1df;
+  --canvas-background: #e8f1df;
+  --accent: #568b43;
+  --output: #4a783a;
+  --glow: rgba(86, 139, 67, .1);
+}
+
+:root[data-theme="light"][data-context="evolution"],
+:root[data-theme="light"][data-context="genetics"] {
+  --page: #f5f2fb;
+  --page-background: #f5f2fb;
+  --bg: #f5f2fb;
+  --canvas: #eeebf7;
+  --canvas-background: #eeebf7;
+  --accent: #7960b3;
+  --output: #6a529f;
+  --glow: rgba(121, 96, 179, .1);
+}
+
+:root[data-theme="light"][data-context="chemistry"] {
+  --page: #eff8f7;
+  --page-background: #eff8f7;
+  --bg: #eff8f7;
+  --canvas: #e5f3f1;
+  --canvas-background: #e5f3f1;
+  --accent: #288c83;
+  --output: #24766f;
+  --glow: rgba(40, 140, 131, .1);
+}
+
+:root[data-theme="light"][data-context="water"] {
+  --page: #eef7fb;
+  --page-background: #eef7fb;
+  --bg: #eef7fb;
+  --canvas: #e2f2f8;
+  --canvas-background: #e2f2f8;
+  --panel: #fbfeff;
+  --surface: #fbfeff;
+  --accent: #248fc1;
+  --output: #217aa5;
+  --glow: rgba(36, 143, 193, .12);
+  --tip: #eaf5fa;
+  --tip-text: #426c82;
+}
+
+:root[data-theme="light"][data-context="astronomy"] {
+  --page: #f0f5fb;
+  --page-background: #f0f5fb;
+  --bg: #f0f5fb;
+  --canvas: #e2ebf5;
+  --canvas-background: #e2ebf5;
+  --accent: #5478ae;
+  --output: #466692;
+  --glow: rgba(84, 120, 174, .1);
+}
+
+:root[data-theme="light"][data-context="climate"] {
+  --page: #fbf5e9;
+  --page-background: #fbf5e9;
+  --bg: #fbf5e9;
+  --canvas: #f5ead4;
+  --canvas-background: #f5ead4;
+  --accent: #bc7c31;
+  --output: #986327;
+  --glow: rgba(188, 124, 49, .1);
+}
+
+:root[data-theme="light"][data-context="geology"],
+:root[data-theme="light"][data-context="civil"] {
+  --page: #f6f3ed;
+  --page-background: #f6f3ed;
+  --bg: #f6f3ed;
+  --canvas: #eee8dc;
+  --canvas-background: #eee8dc;
+  --accent: #9a7043;
+  --output: #805d38;
+  --glow: rgba(154, 112, 67, .1);
+}
+
+:root[data-theme="light"][data-context="electrical"],
+:root[data-theme="light"][data-context="electricity"] {
+  --page: #eff5fc;
+  --page-background: #eff5fc;
+  --bg: #eff5fc;
+  --canvas: #e5eef9;
+  --canvas-background: #e5eef9;
+  --accent: #3978c5;
+  --output: #3269aa;
+  --glow: rgba(57, 120, 197, .1);
+}
+
+:root[data-theme="light"][data-context="mechanical"],
+:root[data-theme="light"][data-context="mechanics"] {
+  --page: #fbf2e9;
+  --page-background: #fbf2e9;
+  --bg: #fbf2e9;
+  --canvas: #f5e8d9;
+  --canvas-background: #f5e8d9;
+  --accent: #bd7439;
+  --output: #995d2e;
+  --glow: rgba(189, 116, 57, .1);
+}
+
+:root[data-theme="light"][data-context="algebra"],
+:root[data-theme="light"][data-context="statistics"] {
+  --page: #f0f3fb;
+  --page-background: #f0f3fb;
+  --bg: #f0f3fb;
+  --canvas: #e6ebf7;
+  --canvas-background: #e6ebf7;
+  --accent: #586eb6;
+  --output: #4a5d9c;
+  --glow: rgba(88, 110, 182, .1);
+}
+
+:root[data-theme="light"][data-context="calculus"] {
+  --page: #f6f1fa;
+  --page-background: #f6f1fa;
+  --bg: #f6f1fa;
+  --canvas: #eee7f6;
+  --canvas-background: #eee7f6;
+  --accent: #8961a8;
+  --output: #72518d;
+  --glow: rgba(137, 97, 168, .1);
+}
+
+:root[data-theme="light"][data-context="magnetism"] {
+  --page: #f3f2fa;
+  --page-background: #f3f2fa;
+  --bg: #f3f2fa;
+  --canvas: #eae9f6;
+  --canvas-background: #eae9f6;
+  --accent: #7562b4;
+  --output: #63529b;
+  --glow: rgba(117, 98, 180, .1);
+}
+
+:root[data-theme="light"][data-context="optics"],
+:root[data-theme="light"][data-context="pendulum"] {
+  --page: #f7f5ec;
+  --page-background: #f7f5ec;
+  --bg: #f7f5ec;
+  --canvas: #f0eedf;
+  --canvas-background: #f0eedf;
+  --accent: #a98937;
+  --output: #89702e;
+  --glow: rgba(169, 137, 55, .1);
+}
+
 html,
 body {
   width: 100%;
@@ -10,14 +195,16 @@ body {
   min-width: 0 !important;
   min-height: 100dvh;
   padding: 0 !important;
-  background: var(--page, var(--bg, #172235)) !important;
-  color: var(--text, #e8edf7);
+  background: var(--page, #f3f6fb) !important;
+  color: var(--text, #1c2b3d);
+  color-scheme: light;
 }
 
 .app {
   display: flex !important;
   flex-direction: column !important;
   width: 100% !important;
+  height: 100vh !important;
   height: 100dvh !important;
   min-height: 0 !important;
   max-width: none !important;
@@ -68,7 +255,7 @@ body {
 .stage,
 .visual-panel {
   position: absolute !important;
-  inset: 0 226px 0 0 !important;
+  inset: 0 calc(clamp(210px, 24vw, 320px) + 16px) 0 0 !important;
   display: flex !important;
   flex-direction: column !important;
   width: auto !important;
@@ -79,7 +266,7 @@ body {
   overflow: hidden !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: var(--canvas, var(--panel, #172235)) !important;
+  background: var(--canvas, #edf2f8) !important;
   box-shadow: none !important;
   color: var(--text, #e8edf7);
 }
@@ -90,6 +277,14 @@ body {
 .visual-panel > .panel-heading,
 .model-note {
   display: none !important;
+}
+
+.canvas-wrap {
+  background: var(--canvas, #edf2f8) !important;
+}
+
+.canvas-caption {
+  color: var(--label, #31465c) !important;
 }
 
 .stage > .canvas-wrap,
@@ -115,8 +310,16 @@ body {
   flex: 0 0 min(22vh, 170px);
   min-height: 110px;
   padding: 8px 14px;
-  border-top: 1px solid var(--border, var(--line, #2d3b52));
-  background: var(--page, var(--bg, #172235));
+  border-top: 1px solid var(--border, #d7e0e9);
+  background: var(--page, #f3f6fb);
+}
+
+.visual-panel .chart-title {
+  color: var(--label, #31465c) !important;
+}
+
+.visual-panel .chart-title span:last-child {
+  color: var(--muted, #596b7d) !important;
 }
 
 .panel,
@@ -125,7 +328,7 @@ body {
   inset: 8px 8px 8px auto !important;
   z-index: 3;
   display: block !important;
-  width: min(218px, calc(100% - 24px)) !important;
+  width: min(clamp(210px, 24vw, 320px), calc(100% - 24px)) !important;
   max-height: none !important;
   margin: 0 !important;
   padding: 10px !important;
@@ -133,7 +336,7 @@ body {
   overflow-y: auto !important;
   border: 1px solid var(--border, var(--line, #2d3b52)) !important;
   border-radius: 12px !important;
-  background: var(--surface, var(--panel, #1b273b)) !important;
+  background: var(--surface, #ffffff) !important;
   box-shadow: none !important;
   color: var(--text, #e8edf7) !important;
   -webkit-overflow-scrolling: touch;
@@ -146,6 +349,43 @@ body {
   font-size: .78rem !important;
 }
 
+input[type="range"] {
+  accent-color: var(--accent) !important;
+}
+
+.primary,
+button.primary {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.primary:hover,
+button.primary:hover {
+  filter: brightness(.92);
+}
+
+label,
+.field-label,
+.slider-label label,
+.control-heading {
+  color: var(--label);
+}
+
+output,
+.slider-label output {
+  color: var(--output);
+}
+
+.panel input:not([type="range"]),
+.panel select,
+.control-panel select {
+  max-width: 100%;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
 .legend {
   position: absolute !important;
   left: 8px !important;
@@ -156,7 +396,7 @@ body {
   padding: 6px 8px !important;
   border: 1px solid var(--border, var(--line, #2d3b52)) !important;
   border-radius: 8px !important;
-  background: var(--surface, var(--panel, rgba(27, 39, 59, .92))) !important;
+  background: var(--surface, rgba(255, 255, 255, .92)) !important;
   color: var(--muted, var(--muted-text, #aebbd0)) !important;
   font-size: .68rem !important;
   box-shadow: none !important;
@@ -177,15 +417,15 @@ body {
   margin: 0 !important;
   padding: 0 16px !important;
   border-top: 1px solid var(--border, var(--line, rgba(255, 255, 255, .08)));
-  background: var(--page, var(--bg, #172235)) !important;
-  color: var(--text, #e8edf7) !important;
+  background: var(--page, #f3f6fb) !important;
+  color: var(--text, #1c2b3d) !important;
   font-size: .85rem;
 }
 
 .sim-title {
   min-width: 0;
   overflow: hidden;
-  color: var(--text, #e8edf7) !important;
+  color: var(--text, #1c2b3d) !important;
   font-size: 1rem !important;
   font-weight: 650;
   text-overflow: ellipsis;
@@ -203,42 +443,12 @@ body {
 .app > footer .logo {
   display: block;
   width: auto;
-  height: 34px;
+  height: 38px;
   opacity: .95;
 }
 
 #theme-toggle {
-  position: fixed !important;
-  right: 160px !important;
-  bottom: 8px !important;
-  z-index: 10 !important;
-  display: inline-grid !important;
-  place-items: center;
-  width: 40px !important;
-  height: 40px !important;
-  min-height: 40px !important;
-  padding: 0 !important;
-  border: 1px solid var(--button-border, #3a4962) !important;
-  border-radius: 8px !important;
-  background: var(--button, #243147) !important;
-  color: var(--label, #d0d9e8) !important;
-  font-size: 0 !important;
-  cursor: pointer;
-}
-
-:root[data-theme="dark"] #theme-toggle:not(:has(svg))::before {
-  content: "☀";
-  font: 18px/1 "Segoe UI Symbol", sans-serif;
-}
-
-:root[data-theme="light"] #theme-toggle:not(:has(svg))::before {
-  content: "☾";
-  font: 18px/1 "Segoe UI Symbol", sans-serif;
-}
-
-#theme-toggle svg {
-  width: 16px;
-  height: 16px;
+  display: none !important;
 }
 
 @media (max-width: 720px) {
@@ -255,15 +465,7 @@ body {
 
   .sim-bar .logo,
   .app > footer .logo {
-    height: 28px;
-  }
-
-  #theme-toggle {
-    right: 132px !important;
-    bottom: 5px !important;
-    width: 38px !important;
-    height: 38px !important;
-    min-height: 38px !important;
+    height: 32px;
   }
 
   .stage,
@@ -288,5 +490,14 @@ body {
 
   .visual-panel .chart-panel {
     flex-basis: 18vh;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 721px) {
+  .panel,
+  .control-panel {
+    top: 6px !important;
+    bottom: 6px !important;
+    padding: 8px !important;
   }
 }

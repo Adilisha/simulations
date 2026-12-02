@@ -14,7 +14,7 @@
   const resetButton = document.querySelector("#reset");
   const result = document.querySelector("#result");
 
-  let theme = localStorage.getItem("cation-theme") === "light" ? "light" : "dark";
+  let theme = "light";
   let mysteryCation = "";
   let observations = [];
   let selectedCation = "";

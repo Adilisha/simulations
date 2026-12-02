@@ -21,7 +21,7 @@
       const statGen = document.querySelector("#stat-gen");
 
       const initialSettings = { hawkSpeed: 110, hawkCount: 3, mutation: 25, food: 90 };
-      let theme = localStorage.getItem("natural-selection-theme") === "light" ? "light" : "dark";
+      let theme = "light";
       let hawkSpeed = initialSettings.hawkSpeed;
       let hawkCount = initialSettings.hawkCount;
       let mutation = initialSettings.mutation;
