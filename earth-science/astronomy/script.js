@@ -73,10 +73,10 @@
     ctx.fillStyle = planetGlow; ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = state.name === "Mars" ? "#e78c70" : state.name === "Jupiter" ? "#eab87e" : "#65e2ca";
     ctx.beginPath(); ctx.arc(px, py, state.name === "Jupiter" ? 6 : 5, 0, Math.PI * 2); ctx.fill();
-    ctx.font = "10px DM Mono, monospace"; ctx.fillStyle = "#a9bacb";
+    ctx.font = "10px DM Mono, monospace"; ctx.fillStyle = "#486176";
     ctx.fillText(state.name.toUpperCase(), px + 11, py - 8);
-    ctx.fillStyle = "#8b9caf"; ctx.font = "9px DM Mono, monospace"; ctx.fillText("STAR", fx + 12, cy + 14);
-    ctx.fillStyle = "#8b9caf"; ctx.fillText("FOCUS", cx + 7, cy + 15);
+    ctx.fillStyle = "#607589"; ctx.font = "9px DM Mono, monospace"; ctx.fillText("STAR", fx + 12, cy + 14);
+    ctx.fillStyle = "#607589"; ctx.fillText("FOCUS", cx + 7, cy + 15);
   }
   function drawChart() {
     if (!chart.width) return;
@@ -85,7 +85,7 @@
     const p = presets[state.name], e = state.eccentricity;
     const left = 25, right = w - 9, top = 7, bottom = h - 17;
     const max = p.a * 1.12, min = p.a * (1 - e) * .75;
-    chartCtx.strokeStyle = "#293b4e"; chartCtx.lineWidth = 1;
+    chartCtx.strokeStyle = "#d3dde6"; chartCtx.lineWidth = 1;
     for (let j = 0; j < 3; j++) {
       const y = top + (bottom - top) * j / 2;
       chartCtx.beginPath(); chartCtx.moveTo(left, y); chartCtx.lineTo(right, y); chartCtx.stroke();
@@ -103,7 +103,7 @@
     const r = p.a * (1 - e * Math.cos(state.phase));
     const phaseY = bottom - (r - min) / (max - min || 1) * (bottom - top);
     chartCtx.fillStyle = "#ffcf78"; chartCtx.beginPath(); chartCtx.arc(phaseX, phaseY, 3.5, 0, Math.PI * 2); chartCtx.fill();
-    chartCtx.font = "8px DM Mono, monospace"; chartCtx.fillStyle = "#8192a5";
+    chartCtx.font = "8px DM Mono, monospace"; chartCtx.fillStyle = "#607589";
     chartCtx.fillText("0", left - 11, bottom + 12); chartCtx.fillText("1 year", right - 29, bottom + 12);
   }
   function frame(now) {

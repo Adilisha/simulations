@@ -60,7 +60,7 @@
       ctx.fillStyle = "#d77c60"; ctx.beginPath(); ctx.moveTo(center + 15, surface - 26); ctx.lineTo(center + 20, surface - 45); ctx.lineTo(center + 26, surface - 26); ctx.fill();
       ctx.fillStyle = "#eb9a73"; ctx.beginPath(); ctx.ellipse(center + 21, surface - 44, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
       arrow(center - 130, surface - 80, center - 28, surface - 80); arrow(center + 130, surface - 80, center + 28, surface - 80);
-      ctx.fillStyle = "#efae85"; ctx.font = "9px monospace"; ctx.fillText("VOLCANOES", center + 43, surface - 45);
+      ctx.fillStyle = "#8b4e38"; ctx.font = "9px monospace"; ctx.fillText("VOLCANOES", center + 43, surface - 45);
     } else if (model.type === "divergent") {
       ctx.fillStyle = "#647f7a";
       ctx.beginPath(); ctx.moveTo(0, surface - 5); ctx.lineTo(center - 65, surface - 5); ctx.lineTo(center - 22, surface + 15); ctx.lineTo(center, surface + 27); ctx.lineTo(center + 23, surface + 14); ctx.lineTo(center + 68, surface - 5); ctx.lineTo(w, surface - 5); ctx.lineTo(w, mantleTop); ctx.lineTo(0, mantleTop); ctx.closePath(); ctx.fill();
@@ -71,7 +71,7 @@
         const x = center + (i - 1.5) * 8, offset = Math.sin(phase + i) * 4;
         line(x, mantleTop + 35, x + offset, surface + 22, "#f2a17a", 1.5);
       }
-      ctx.fillStyle = "#efae85"; ctx.font = "9px monospace"; ctx.fillText("NEW CRUST", center + 16, mantleTop + 57);
+      ctx.fillStyle = "#8b4e38"; ctx.font = "9px monospace"; ctx.fillText("NEW CRUST", center + 16, mantleTop + 57);
     } else {
       ctx.fillStyle = "#73877f";
       ctx.beginPath(); ctx.moveTo(0, surface - 5); ctx.lineTo(center - 8, surface - 5); ctx.lineTo(center + 5, mantleTop); ctx.lineTo(0, mantleTop); ctx.closePath(); ctx.fill();
@@ -81,11 +81,11 @@
       line(center + 8 - offset, surface - 5, center + 8 - offset, mantleTop, "#e7896d", 3);
       arrow(center - 92, surface - 55, center - 28, surface - 55); arrow(center + 92, surface - 55, center + 28, surface - 55);
       ctx.strokeStyle = "#e69c74"; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(center, surface - 4); ctx.lineTo(center, mantleTop); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#efae85"; ctx.font = "9px monospace"; ctx.fillText("FAULT", center + 20, mantleTop - 8);
+      ctx.fillStyle = "#8b4e38"; ctx.font = "9px monospace"; ctx.fillText("FAULT", center + 20, mantleTop - 8);
     }
     line(0, surface, w, surface, "#c2b9a2", 2);
-    ctx.fillStyle = "#a9bacb"; ctx.font = "10px monospace"; ctx.fillText("LITHOSPHERE", 15, mantleTop - 12);
-    ctx.fillStyle = "#bd8790"; ctx.fillText("SLOWLY FLOWING MANTLE", 15, h - 15);
+    ctx.fillStyle = "#526576"; ctx.font = "10px monospace"; ctx.fillText("LITHOSPHERE", 15, mantleTop - 12);
+    ctx.fillStyle = "#7b4e58"; ctx.fillText("SLOWLY FLOWING MANTLE", 15, h - 15);
     const glow = ctx.createRadialGradient(center, h * .83, 4, center, h * .83, 55);
     glow.addColorStop(0, "#ff926622"); glow.addColorStop(1, "#ff926600");
     ctx.fillStyle = glow; ctx.fillRect(center - 55, h * .83 - 55, 110, 110);
@@ -97,7 +97,7 @@
     const distance = metrics();
     const plotMax = Math.max(100, distance, ...history) * 1.1;
     const left = 36, right = cw - 9, top = 7, bottom = ch - 17;
-    chartCtx.font = "8px monospace"; chartCtx.fillStyle = "#8192a5"; chartCtx.strokeStyle = "#293b4e";
+    chartCtx.font = "8px monospace"; chartCtx.fillStyle = "#607589"; chartCtx.strokeStyle = "#d3dde6";
     [0, .5, 1].forEach((fraction) => {
       const y = bottom - fraction * (bottom - top);
       chartCtx.beginPath(); chartCtx.moveTo(left, y); chartCtx.lineTo(right, y); chartCtx.stroke();
@@ -111,7 +111,7 @@
     });
     chartCtx.stroke();
     chartCtx.fillStyle = "#ffce76"; chartCtx.beginPath(); chartCtx.arc(right - 2, bottom - distance / plotMax * (bottom - top), 3, 0, Math.PI * 2); chartCtx.fill();
-    chartCtx.font = "8px monospace"; chartCtx.fillStyle = "#8192a5"; chartCtx.fillText("CUMULATIVE MOTION (km)", right - 140, ch - 2);
+    chartCtx.font = "8px monospace"; chartCtx.fillStyle = "#607589"; chartCtx.fillText("CUMULATIVE MOTION (km)", right - 140, ch - 2);
   }
   function frame(now) {
     const dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;

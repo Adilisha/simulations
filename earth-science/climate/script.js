@@ -51,7 +51,7 @@
     sun.addColorStop(0, "#fff0bd"); sun.addColorStop(.24, "#ffc66a"); sun.addColorStop(1, "#ffc66a00");
     ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(w * .13, h * .23, 42, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#ffcf78"; ctx.beginPath(); ctx.arc(w * .13, h * .23, 12, 0, Math.PI * 2); ctx.fill();
-    ctx.font = "9px monospace"; ctx.fillStyle = "#a9bacb"; ctx.fillText("SUN", w * .13 - 10, h * .23 + 31);
+    ctx.font = "9px monospace"; ctx.fillStyle = "#486176"; ctx.fillText("SUN", w * .13 - 10, h * .23 + 31);
     // Rays that reach the surface depend on the share of sunlight not reflected.
     const transmission = 1 - model.albedo;
     for (let i = 0; i < 4; i++) {
@@ -78,8 +78,8 @@
       if (i < 2) arrow(x + (i - 1) * 12, cy - radius * (1.55 - trapped * .35) + bounce, x + radius * .2, cy - radius * .62, "#ef9a79", false);
     }
     arrow(cx + radius * .55, cy - radius * .82, cx + radius * .95, cy - radius * 1.48, "#ef9a79", true);
-    ctx.fillStyle = "#d4e0ea"; ctx.font = "11px system-ui"; ctx.textAlign = "center"; ctx.fillText("ATMOSPHERE", cx, cy - radius * 1.35);
-    ctx.fillStyle = "#c8d6e0"; ctx.fillText("EARTH", cx, cy + radius * 1.5); ctx.textAlign = "start";
+    ctx.fillStyle = "#3f5b69"; ctx.font = "11px system-ui"; ctx.textAlign = "center"; ctx.fillText("ATMOSPHERE", cx, cy - radius * 1.35);
+    ctx.fillStyle = "#3f5b69"; ctx.fillText("EARTH", cx, cy + radius * 1.5); ctx.textAlign = "start";
     ctx.font = "9px monospace"; ctx.fillStyle = "#f4ce91"; ctx.fillText("REFLECTED", w * .24, h * .46);
     ctx.fillStyle = "#efaa93"; ctx.fillText("HEAT TRAPPED & RE-EMITTED", cx + radius * 1.22, cy + radius * .05);
   }
@@ -88,7 +88,7 @@
     const cw = chart.getBoundingClientRect().width, ch = chart.getBoundingClientRect().height;
     chartCtx.clearRect(0, 0, cw, ch);
     const left = 34, right = cw - 8, top = 7, bottom = ch - 17, min = -35, max = 45;
-    chartCtx.font = "8px monospace"; chartCtx.fillStyle = "#8192a5"; chartCtx.strokeStyle = "#293b4e";
+    chartCtx.font = "8px monospace"; chartCtx.fillStyle = "#607589"; chartCtx.strokeStyle = "#d3dde6";
     [-20, 0, 20, 40].forEach((v) => {
       const y = bottom - (v - min) / (max - min) * (bottom - top);
       chartCtx.beginPath(); chartCtx.moveTo(left, y); chartCtx.lineTo(right, y); chartCtx.stroke();
@@ -107,7 +107,7 @@
     const yy = bottom - (target - min) / (max - min) * (bottom - top);
     chartCtx.strokeStyle = "#ffce76"; chartCtx.setLineDash([3, 4]); chartCtx.beginPath(); chartCtx.moveTo(left, yy); chartCtx.lineTo(right, yy); chartCtx.stroke(); chartCtx.setLineDash([]);
     chartCtx.fillStyle = "#ffce76"; chartCtx.beginPath(); chartCtx.arc(right - 2, yy, 3, 0, Math.PI * 2); chartCtx.fill();
-    chartCtx.fillStyle = "#8192a5"; chartCtx.fillText("SIMULATED TIME", right - 83, ch - 2);
+    chartCtx.fillStyle = "#607589"; chartCtx.fillText("SIMULATED TIME", right - 83, ch - 2);
   }
   function frame(now) {
     const dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
