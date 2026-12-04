@@ -255,7 +255,7 @@ body {
 .stage,
 .visual-panel {
   position: absolute !important;
-  inset: 0 calc(clamp(210px, 24vw, 320px) + 16px) 0 0 !important;
+  inset: 0 calc(clamp(320px, 24vw, 360px) + 16px) 0 0 !important;
   display: flex !important;
   flex-direction: column !important;
   width: auto !important;
@@ -328,7 +328,7 @@ body {
   inset: 8px 8px 8px auto !important;
   z-index: 3;
   display: block !important;
-  width: min(clamp(210px, 24vw, 320px), calc(100% - 24px)) !important;
+  width: min(clamp(320px, 24vw, 360px), calc(100% - 24px)) !important;
   max-height: none !important;
   margin: 0 !important;
   padding: 10px !important;
@@ -471,6 +471,7 @@ output,
   .stage,
   .visual-panel {
     right: 0 !important;
+    bottom: 42% !important;
   }
 
   .panel,
@@ -485,7 +486,7 @@ output,
   }
 
   .legend {
-    bottom: calc(42% + 8px) !important;
+    bottom: 8px !important;
   }
 
   .visual-panel .chart-panel {
